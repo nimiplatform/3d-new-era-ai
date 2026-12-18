@@ -1,43 +1,10 @@
-/target
-# Claude Code's local settings and scratch worktrees
-.claude/
-# Local secrets: the Sentry DSN the Makefile reads, an API key for the
-# assistant. `.env.example` only names the variables.
-.env
-.env.local
-*.swp
+node_modules/
+dist/
+dist-web/
+.nimi/local/
+.release/
+.vite/
+*.nimiapp
+*.local
+*.log
 .DS_Store
-.idea/
-.vscode/
-*.profraw
-__pycache__/
-
-# Local projects and exports
-*.sh3d
-*.newera
-
-# Built by `make web`
-web/newera_web.wasm
-web/editor/pkg/
-web/editor/assets/
-web/*.newera
-# except the home the browser editor opens on, which ships with the page
-!web/demo.newera
-# the assistant's benchmark moved out of this repository; old local runs stay
-# out of it
-examples/agent-bench/
-
-# Built by `scripts/site-build.sh`, published to Cloudflare Pages
-/_site
-
-# Wrangler's local cache: account id and deploy state, nothing to version
-.wrangler/
-
-# Local secrets for the hosted service.
-crates/newera-cloud/local/app.env
-packaging/flatpak/cargo-sources.json
-
-# egui_kittest writes these beside a picture that moved
-crates/newera-app/tests/snapshots/*.new.png
-crates/newera-app/tests/snapshots/*.diff.png
-crates/newera-app/tests/snapshots/*.old.png

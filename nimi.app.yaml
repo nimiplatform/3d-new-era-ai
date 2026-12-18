@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.3d-new-era-ai
+public_slug: 3d-new-era-ai
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: 3D New Era AI
+    summary: Local-first interactive 3D scene and parametric model studio with a live Three.js WebGL viewport, scene graph, PBR material and lighting inspector, GLB/GLTF/OBJ/JSON export, on-demand Nimi AI 3D Scene Architect, and cross-app scenes integration.
+  zh:
+    display_name: 3D New Era AI 三维场景工作室
+    summary: 本地优先的交互式三维场景与参数化建模工作室，内置实时 Three.js WebGL 视口、场景图与 PBR 材质灯光检视器、GLB/GLTF/OBJ/JSON 导出、按需 Nimi AI 三维场景设计师以及跨应用三维场景查询接口。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: scene_architect
+    capability_contract: text.generate
+    label: AI 3D Scene Architect & Lighting Director
+    description: Generates structured parametric 3D scenes and dioramas from natural-language prompts and suggests cohesive PBR material palettes and 3-point studio lighting setups.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4464
+  web:
+    command: pnpm run dev:web
+    local_port: 4464
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Leandro Ferreira and 3D New Era AI contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/3d-new-era-ai
+  support_url: https://github.com/nimiplatform/3d-new-era-ai/issues
