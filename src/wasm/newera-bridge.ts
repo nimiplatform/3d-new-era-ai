@@ -139,6 +139,45 @@ export function createBridgeFromWasmModule(wasm: RawNewEraWasmModule): NewEraEng
   };
 }
 
+const HOSTED_WEB_RELEASE_PREFIX = '';
+
+export interface NewEraAssetUrlOptions {
+  readonly baseHref?: string;
+  readonly baseUrl?: string;
+  readonly releasePrefix?: string;
+}
+
+export function resolveNewEraAssetUrl(
+  relativePath: string,
+  options: NewEraAssetUrlOptions = {},
+): string {
+  const baseHref = options.baseHref ?? window.location.href;
+  const releasePrefix = (options.releasePrefix ?? HOSTED_WEB_RELEASE_PREFIX)
+    .replace(/\\/g, '/')
+    .replace(/^\/+|\/+$/gu, '');
+  const cleanPath = relativePath.replace(/^\/+|^\.\//gu, '');
+
+  if (releasePrefix.length > 0) {
+    return new URL(`/${releasePrefix}/${cleanPath}`, baseHref).href;
+  }
+
+  const rawBase = options.baseUrl ?? import.meta.env.BASE_URL ?? './';
+  const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  return new URL(`${normalizedBase}${cleanPath}`, baseHref).href;
+}
+
+export function resolveNewEraRuntimeAssetUrls(options: NewEraAssetUrlOptions = {}): {
+  readonly jsUrl: string;
+  readonly wasmUrl: string;
+  readonly workerUrl: string;
+} {
+  return {
+    jsUrl: resolveNewEraAssetUrl('pkg/newera_editor_web.js', options),
+    wasmUrl: resolveNewEraAssetUrl('pkg/newera_editor_web_bg.wasm', options),
+    workerUrl: resolveNewEraAssetUrl('render-worker.js', options),
+  };
+}
+
 let bootPromise: Promise<NewEraEngineBridge> | null = null;
 
 export function resetBootStateForTests(): void {
@@ -150,6 +189,7 @@ export function bootNewEraWasm(
   options: {
     readonly importModule?: (url: string) => Promise<RawNewEraWasmModule>;
     readonly fetcher?: typeof fetch;
+    readonly assetOptions?: NewEraAssetUrlOptions;
   } = {},
 ): Promise<NewEraEngineBridge> {
   if (bootPromise) {
@@ -157,9 +197,15 @@ export function bootNewEraWasm(
   }
 
   bootPromise = (async () => {
-    const baseHref = window.location.href;
-    const jsUrl = new URL('./pkg/newera_editor_web.js', baseHref).href;
-    const wasmUrl = new URL('./pkg/newera_editor_web_bg.wasm', baseHref).href;
+    const baseHref = options.assetOptions?.baseHref ?? window.location.href;
+    const { jsUrl, wasmUrl, workerUrl } = resolveNewEraRuntimeAssetUrls({
+      ...options.assetOptions,
+      baseHref,
+    });
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.setAttribute('data-wasm-module-url', jsUrl);
+      document.body.setAttribute('data-render-worker-url', workerUrl);
+    }
     const initial = await fetchInitialProject(baseHref, options.fetcher ?? fetch);
 
     const importer =

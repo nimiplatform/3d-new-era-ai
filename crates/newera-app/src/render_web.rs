@@ -170,7 +170,13 @@ impl Worker {
             .and_then(|w| w.document())
             .and_then(|d| d.base_uri().ok().flatten())
             .ok_or("no document URL")?;
-        let module = web_sys::Url::new_with_base("./pkg/newera_editor_web.js", &base)
+        let module_path = web_sys::window()
+            .and_then(|w| w.document())
+            .and_then(|d| d.body())
+            .and_then(|b| b.get_attribute("data-wasm-module-url"))
+            .filter(|value| !value.trim().is_empty())
+            .unwrap_or_else(|| "./pkg/newera_editor_web.js".to_owned());
+        let module = web_sys::Url::new_with_base(&module_path, &base)
             .map_err(|e| format!("{e:?}"))?;
         let version = web_sys::window()
             .and_then(|w| w.document())
