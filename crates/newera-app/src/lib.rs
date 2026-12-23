@@ -12,9 +12,13 @@ mod ai;
 mod ai_web;
 mod app;
 mod arrange;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod assistant;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod assistant_chat;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod assistant_keys;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod assistant_run;
 mod autosave;
 mod brickwork;
@@ -32,7 +36,9 @@ mod files;
 mod furniture_list;
 #[cfg(not(target_arch = "wasm32"))]
 mod gpu;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod hosted;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 mod hosted_account;
 mod i18n;
 mod icon;

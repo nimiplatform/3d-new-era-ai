@@ -214,25 +214,7 @@
   });
   addEventListener("unhandledrejection", (e) => neweraFail(e.reason));
 </script>
-<script>
-  // The assistant's sign-in to the project's credits comes back to this page,
-  // in the tab it opened, with ?code=…&state=…. The tab that asked is waiting
-  // for it: hand the query over through the page's storage, take it out of the
-  // address, and close. The code is worthless without the verifier that tab
-  // keeps in memory. A tab that cannot be closed goes on to open the editor.
-  (() => {
-    const back = new URLSearchParams(location.search);
-    if (!back.has("state") || !(back.has("code") || back.has("error"))) return;
-    try { localStorage.setItem("newera-hosted-callback", location.search); } catch (_) { return; }
-    history.replaceState(null, "", location.pathname);
-    window.neweraSignInBack = true;
-    window.close();
-  })();
-</script>
 <script type="module">
-  // Handed the sign-in over: this tab is closing. If it stays open after a
-  // moment, the browser would not close it, and the editor opens after all.
-  if (window.neweraSignInBack) await new Promise((done) => setTimeout(done, 500));
   // The glue and the wasm are halves of one build and have fixed names, so a
   // browser holding yesterday's glue and today's wasm links them together and
   // refuses: "function import requires a callable". Both URLs carry the same

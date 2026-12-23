@@ -59,9 +59,13 @@ fn contents(app: &mut NewEraApp, ui: &mut egui::Ui) {
             reports(ui);
         });
     // The assistant on the person's own key or a local model, out of the
-    // panel's way: the panel runs on the credits.
-    ui.separator();
-    crate::assistant::advanced(ui, app);
+    // panel's way: the panel runs on the credits. Disabled on wasm32 where
+    // Nimi's AI Architect drawer provides runtime-mediated AI.
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        ui.separator();
+        crate::assistant::advanced(ui, app);
+    }
     #[cfg(not(target_arch = "wasm32"))]
     {
         ui.separator();

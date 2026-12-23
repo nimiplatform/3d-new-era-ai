@@ -81,7 +81,37 @@ function syncStaticAssets() {
   }
 }
 
+function ensureWasmTarget() {
+  try {
+    const installed = execFileSync('rustup', ['target', 'list', '--installed'], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    const targets = installed
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!targets.includes('wasm32-unknown-unknown')) {
+      console.log('[build-wasm] Installing missing Rust target wasm32-unknown-unknown via rustup...');
+      execFileSync('rustup', ['target', 'add', 'wasm32-unknown-unknown'], {
+        cwd: repoRoot,
+        stdio: 'inherit',
+      });
+    }
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      console.warn(
+        '[build-wasm] rustup not found on PATH; assuming cargo already has wasm32-unknown-unknown.',
+      );
+      return;
+    }
+    throw error;
+  }
+}
+
 if (needsWasmRebuild()) {
+  ensureWasmTarget();
   console.log('[build-wasm] Compiling real upstream newera-editor-web (wasm32-unknown-unknown --release)...');
   execFileSync(
     'cargo',

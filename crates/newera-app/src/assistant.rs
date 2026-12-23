@@ -261,7 +261,7 @@ impl Assistant {
     /// test build starts closed and a test that wants the panel opens it.
     pub(crate) fn at_launch() -> Self {
         Self {
-            open: !cfg!(test),
+            open: !cfg!(test) && !cfg!(target_arch = "wasm32"),
             ..Self::default()
         }
     }
@@ -337,6 +337,7 @@ impl Assistant {
 /// colour: the one thing there that is not a drawing tool, and the way into
 /// the editor's AI. It opens and closes the panel; on a narrow window it is
 /// the wand alone, its name still there for a screen reader and a hover.
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn call_to_action(app: &mut NewEraApp, ui: &mut egui::Ui, narrow: bool) {
     let t = crate::theme::of(ui.visuals());
     let on = app.assistant.open;
@@ -393,6 +394,7 @@ fn follow_balance(a: &mut Assistant) {
 /// What happened since the last frame: it arrives from the session and goes
 /// into the conversation, and the count goes out when it is time. Runs whether
 /// the panel is open or not.
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn tick(app: &mut NewEraApp, ctx: &egui::Context) {
     // A settings file from before the credits chose nobody: the credits.
     if app.settings.assistant.mode == Mode::Unset {
@@ -610,42 +612,8 @@ fn count_session(c: &Counted) {
         },
     );
     #[cfg(target_arch = "wasm32")]
-    gtag(
-        "assistant_session",
-        &[
-            ("mode", c.mode.to_owned()),
-            ("provider", c.provider.to_owned()),
-            ("model", c.model.clone()),
-            ("steps", c.steps.to_string()),
-            ("input_tokens", c.usage.input.to_string()),
-            ("cache_read_tokens", c.usage.cache_read.to_string()),
-            ("cache_write_tokens", c.usage.cache_write.to_string()),
-            ("output_tokens", c.usage.output.to_string()),
-            ("cost_micro", c.cost_micro.to_string()),
-            ("result", c.result.to_owned()),
-            ("undone", if c.undone { "1" } else { "0" }.to_owned()),
-        ],
-    );
-}
-
-/// An event through the Google tag the editor's page already loads, like the
-/// rest of the count on the web: without the tag (blocked, or counting
-/// refused), nothing leaves.
-#[cfg(target_arch = "wasm32")]
-fn gtag(event: &str, params: &[(&str, String)]) {
-    use wasm_bindgen::JsCast as _;
-    let tag = js_sys::Reflect::get(&js_sys::global(), &"gtag".into()).ok();
-    if let Some(tag) = tag.as_ref().and_then(|g| g.dyn_ref::<js_sys::Function>()) {
-        let object = js_sys::Object::new();
-        for (k, v) in params {
-            let _ = js_sys::Reflect::set(&object, &(*k).into(), &v.as_str().into());
-        }
-        let _ = tag.call3(
-            &wasm_bindgen::JsValue::NULL,
-            &"event".into(),
-            &event.into(),
-            &object,
-        );
+    {
+        let _ = c;
     }
 }
 
@@ -661,6 +629,7 @@ struct Asked {
 }
 
 /// The panel: beside the plan on a wide screen, over everything on a narrow one.
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn show(app: &mut NewEraApp, ui: &mut egui::Ui, narrow: bool) {
     if !app.assistant.open {
         return;
@@ -1301,6 +1270,7 @@ fn mode_chip(ui: &mut egui::Ui, s: &mut Settings, asked: &mut Asked) {
 /// Preferences → "Avançado: usar sua própria chave": the person's own key
 /// (Anthropic, `OpenAI`, `OpenRouter`) or a model on their machine, instead of
 /// the credits. The free way, kept whole, out of the panel's way.
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn advanced(ui: &mut egui::Ui, app: &mut NewEraApp) {
     let a = &mut app.assistant;
     let s = &mut app.settings.assistant;

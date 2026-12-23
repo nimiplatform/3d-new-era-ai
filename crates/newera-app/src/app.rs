@@ -126,18 +126,7 @@ fn count_support(action: &'static str) {
     newera_telemetry::analytics::support(action);
     #[cfg(target_arch = "wasm32")]
     {
-        use wasm_bindgen::JsCast;
-        let gtag = js_sys::Reflect::get(&js_sys::global(), &"gtag".into()).ok();
-        if let Some(gtag) = gtag.as_ref().and_then(|g| g.dyn_ref::<js_sys::Function>()) {
-            let params = js_sys::Object::new();
-            let _ = js_sys::Reflect::set(&params, &"action".into(), &action.into());
-            let _ = gtag.call3(
-                &wasm_bindgen::JsValue::NULL,
-                &"event".into(),
-                &"support_prompt".into(),
-                &params,
-            );
-        }
+        let _ = action;
     }
 }
 
@@ -2372,6 +2361,7 @@ impl NewEraApp {
             // window they scroll underneath it rather than pushing it off the
             // edge, which is the one thing that must not happen to it.
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                #[cfg(not(target_arch = "wasm32"))]
                 crate::assistant::call_to_action(self, ui, narrow);
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                     // Narrow enough and the tools do not fit on one line: they
@@ -3230,10 +3220,15 @@ impl eframe::App for NewEraApp {
                 .default_size(270.0)
                 .show(ui, |ui| panels::left(self, ui));
         }
-        // The assistant hears from its session whether or not its panel is
-        // open; the panel docks on the right, or floats on a phone.
-        crate::assistant::tick(self, ui.ctx());
-        crate::assistant::show(self, ui, narrow);
+        // The upstream cloud-credits/OAuth assistant is disabled on wasm32
+        // where Nimi's AI Architect drawer drives the editor via Nimi Runtime.
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            // The assistant hears from its session whether or not its panel is
+            // open; the panel docks on the right, or floats on a phone.
+            crate::assistant::tick(self, ui.ctx());
+            crate::assistant::show(self, ui, narrow);
+        }
         // Docked beside the 3D view when there is room for it, floating over
         // the one pane on a phone: the menu's tick opens it either way.
         crate::camera_control::show(self, ui, narrow);

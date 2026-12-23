@@ -14,32 +14,35 @@
 //! over through the page's storage and closes (see `web/editor/index.html`);
 //! the tab that asked trades it for tokens.
 
+#[cfg(not(target_arch = "wasm32"))]
 use std::sync::{Arc, Mutex};
 
 use eframe::egui;
-use web_time::{Duration, Instant};
+#[cfg(not(target_arch = "wasm32"))]
+use web_time::Duration;
+use web_time::Instant;
 
-#[cfg(target_arch = "wasm32")]
-use crate::hosted::Pkce;
+#[cfg(not(target_arch = "wasm32"))]
 use crate::hosted::{self, BASE, Balance, Call, Credits, Stored, TokenError, Tokens};
+#[cfg(target_arch = "wasm32")]
+use crate::hosted::{self, Balance, Credits, Stored};
 
 /// How long the editor waits for the person to sign in in the browser.
+#[cfg(not(target_arch = "wasm32"))]
 const SIGN_IN_WAIT: Duration = Duration::from_mins(10);
 
 /// How old the balance in the header may get while the panel is open.
+#[cfg(not(target_arch = "wasm32"))]
 const BALANCE_AGE: Duration = Duration::from_secs(60);
 
 /// How long the whole credits (the free photos with them) are taken as fresh:
 /// the lighter balance is read in between.
+#[cfg(not(target_arch = "wasm32"))]
 const CREDITS_AGE: Duration = Duration::from_secs(180);
 
 /// After a failed renewal, how long before trying again on its own.
+#[cfg(not(target_arch = "wasm32"))]
 const RETRY_AFTER: Duration = Duration::from_secs(30);
-
-/// Where the browser's way back is handed from the page that received it to
-/// the tab that asked (`web/editor/index.html` writes it).
-#[cfg(target_arch = "wasm32")]
-const CALLBACK_KEY: &str = "newera-hosted-callback";
 
 /// Why a read for the account failed.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,6 +53,7 @@ enum Failure {
 }
 
 /// What a call in the background came back with.
+#[cfg(not(target_arch = "wasm32"))]
 #[derive(Debug)]
 enum Outcome {
     SignedIn(Stored),
@@ -58,11 +62,6 @@ enum Outcome {
         /// The client id may be unknown to the service (its data was reset):
         /// the next sign-in registers again.
         forget_client: bool,
-    },
-    #[cfg(target_arch = "wasm32")]
-    Registered {
-        client_id: String,
-        redirect_uri: String,
     },
     Refreshed(Tokens),
     RefreshFailed {
@@ -75,14 +74,17 @@ enum Outcome {
     Nothing,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 type Slot = Arc<Mutex<Option<Outcome>>>;
 
+#[cfg(not(target_arch = "wasm32"))]
 fn take<T>(slot: &Arc<Mutex<Option<T>>>) -> Option<T> {
     slot.lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
         .take()
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn put<T>(slot: &Arc<Mutex<Option<T>>>, value: T) {
     *slot
         .lock()
@@ -90,6 +92,7 @@ fn put<T>(slot: &Arc<Mutex<Option<T>>>, value: T) {
 }
 
 /// The call in flight.
+#[cfg(not(target_arch = "wasm32"))]
 #[derive(Debug)]
 struct Job {
     slot: Slot,
@@ -99,6 +102,7 @@ struct Job {
     cancel: Arc<std::sync::atomic::AtomicBool>,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl Job {
     fn new() -> Self {
         Self {
@@ -107,16 +111,6 @@ impl Job {
             cancel: Arc::default(),
         }
     }
-}
-
-/// A sign-in started from the browser, waiting for the way back.
-#[cfg(target_arch = "wasm32")]
-#[derive(Debug)]
-struct WebSignIn {
-    pkce: Pkce,
-    state: String,
-    client_id: String,
-    redirect_uri: String,
 }
 
 /// What an access token is, when the assistant asks for one.
@@ -144,6 +138,7 @@ pub(crate) enum Happened {
 pub(crate) struct Account {
     loaded: bool,
     stored: Stored,
+    #[cfg(not(target_arch = "wasm32"))]
     job: Option<Job>,
     signing_in: Option<Instant>,
     /// The sign-in page, for a link when the browser did not open it.
@@ -163,8 +158,6 @@ pub(crate) struct Account {
     /// 401s in a row on reads: a second one after a renewal means the session
     /// is gone.
     unauthorized: u8,
-    #[cfg(target_arch = "wasm32")]
-    web: Option<WebSignIn>,
 }
 
 impl Account {
@@ -185,31 +178,53 @@ impl Account {
     }
 
     pub(crate) fn signed_in(&mut self) -> bool {
-        self.load();
-        self.stored.tokens.is_some()
+        #[cfg(target_arch = "wasm32")]
+        {
+            false
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.load();
+            self.stored.tokens.is_some()
+        }
     }
 
     pub(crate) fn signing_in(&self) -> bool {
-        self.signing_in.is_some()
+        #[cfg(target_arch = "wasm32")]
+        {
+            false
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.signing_in.is_some()
+        }
     }
 
     /// The access token for the next request, renewing it first when it is
     /// about to end.
     pub(crate) fn fresh(&mut self, ctx: &egui::Context) -> Fresh {
-        self.load();
-        let Some(tokens) = &self.stored.tokens else {
-            return Fresh::Out;
-        };
-        if !tokens.needs_refresh(hosted::now()) {
-            return Fresh::Ready(tokens.access.clone());
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = ctx;
+            Fresh::Out
         }
-        if self.job.is_none() {
-            if let Some(why) = self.refresh_error.take() {
-                return Fresh::Failed(why);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.load();
+            let Some(tokens) = &self.stored.tokens else {
+                return Fresh::Out;
+            };
+            if !tokens.needs_refresh(hosted::now()) {
+                return Fresh::Ready(tokens.access.clone());
             }
-            self.start_refresh(ctx);
+            if self.job.is_none() {
+                if let Some(why) = self.refresh_error.take() {
+                    return Fresh::Failed(why);
+                }
+                self.start_refresh(ctx);
+            }
+            Fresh::Waiting
         }
-        Fresh::Waiting
     }
 
     /// The service refused the access token: the next call renews it first.
@@ -263,95 +278,126 @@ impl Account {
     }
 
     /// Starts signing in.
+    ///
+    /// Hosted cloud OAuth is disabled in the `wasm32` Nimi build so zero
+    /// external OAuth requests can ever be sent.
     pub(crate) fn sign_in(&mut self, ctx: &egui::Context) {
-        self.load();
-        if self.job.is_some() || self.signing_in.is_some() {
-            return;
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = ctx;
+            self.signing_in = None;
+            self.sign_in_url = None;
+            self.note = None;
         }
-        self.note = None;
-        self.sign_in_url = None;
-        self.signing_in = Some(Instant::now());
-        self.start_sign_in(ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.load();
+            if self.job.is_some() || self.signing_in.is_some() {
+                return;
+            }
+            self.note = None;
+            self.sign_in_url = None;
+            self.signing_in = Some(Instant::now());
+            self.start_sign_in(ctx);
+        }
     }
 
     /// Gives up on the sign-in in progress.
     pub(crate) fn cancel_sign_in(&mut self) {
+        #[cfg(not(target_arch = "wasm32"))]
         if let Some(job) = &self.job {
             job.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         self.signing_in = None;
         self.sign_in_url = None;
-        #[cfg(target_arch = "wasm32")]
-        {
-            self.web = None;
-        }
     }
 
     /// Forgets the session here and revokes it on the service.
     pub(crate) fn sign_out(&mut self, ctx: &egui::Context) {
-        self.load();
-        self.cancel_sign_in();
-        if let Some(tokens) = self.stored.tokens.take() {
-            // Revoking the refresh token takes everything that came from it.
-            let job = spawn(hosted::revoke_call(BASE, &tokens.refresh), ctx, |_| {
-                Outcome::Nothing
-            });
-            // Its answer is not waited for; a call in flight keeps going.
-            if self.job.is_none() {
-                self.job = Some(job);
-            }
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = ctx;
+            self.cancel_sign_in();
+            self.stored.tokens = None;
+            self.balance = None;
+            self.balance_at = None;
+            self.credits = None;
+            self.unauthorized = 0;
         }
-        self.keep();
-        self.balance = None;
-        self.balance_at = None;
-        self.credits = None;
-        self.unauthorized = 0;
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.load();
+            self.cancel_sign_in();
+            if let Some(tokens) = self.stored.tokens.take() {
+                // Revoking the refresh token takes everything that came from it.
+                let job = spawn(hosted::revoke_call(BASE, &tokens.refresh), ctx, |_| {
+                    Outcome::Nothing
+                });
+                // Its answer is not waited for; a call in flight keeps going.
+                if self.job.is_none() {
+                    self.job = Some(job);
+                }
+            }
+            self.keep();
+            self.balance = None;
+            self.balance_at = None;
+            self.credits = None;
+            self.unauthorized = 0;
+        }
     }
 
     /// Reads what came back and starts what is due. `watching`: the balance
     /// is on screen and is kept fresh.
     pub(crate) fn tick(&mut self, ctx: &egui::Context, watching: bool) -> Option<Happened> {
-        // The keychain is read once the panel needs it, not as the app opens:
-        // on Linux it may ask to be unlocked.
-        if watching {
-            self.load();
-        }
-        let mut happened = None;
-        let (url, outcome) = match &self.job {
-            Some(job) => (take(&job.open), take(&job.slot)),
-            None => (None, None),
-        };
-        if let Some(url) = url {
-            ctx.open_url(egui::OpenUrl::new_tab(&url));
-            self.sign_in_url = Some(url);
-        }
-        if let Some(outcome) = outcome {
-            self.job = None;
-            happened = self.apply(outcome, ctx);
-        }
         #[cfg(target_arch = "wasm32")]
-        self.poll_web_callback(ctx);
-        if let Some(since) = self.signing_in {
-            if since.elapsed() > SIGN_IN_WAIT && self.job.is_none() {
-                self.cancel_sign_in();
-                self.note =
-                    Some(crate::i18n::tr("O tempo para entrar acabou. Tente de novo.").to_owned());
-            } else {
-                // The way back is looked for while nothing else moves.
-                ctx.request_repaint_after(std::time::Duration::from_millis(500));
-            }
+        {
+            let _ = (ctx, watching);
+            None
         }
-        if self.job.is_none() && self.signing_in.is_none() && self.stored.tokens.is_some() {
-            let stale = self.balance_at.is_none_or(|at| at.elapsed() > BALANCE_AGE);
-            if self.want_credits || (watching && stale) {
-                self.read(ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            // The keychain is read once the panel needs it, not as the app opens:
+            // on Linux it may ask to be unlocked.
+            if watching {
+                self.load();
             }
+            let mut happened = None;
+            let (url, outcome) = match &self.job {
+                Some(job) => (take(&job.open), take(&job.slot)),
+                None => (None, None),
+            };
+            if let Some(url) = url {
+                ctx.open_url(egui::OpenUrl::new_tab(&url));
+                self.sign_in_url = Some(url);
+            }
+            if let Some(outcome) = outcome {
+                self.job = None;
+                happened = self.apply(outcome, ctx);
+            }
+            if let Some(since) = self.signing_in {
+                if since.elapsed() > SIGN_IN_WAIT && self.job.is_none() {
+                    self.cancel_sign_in();
+                    self.note = Some(
+                        crate::i18n::tr("O tempo para entrar acabou. Tente de novo.").to_owned(),
+                    );
+                } else {
+                    // The way back is looked for while nothing else moves.
+                    ctx.request_repaint_after(std::time::Duration::from_millis(500));
+                }
+            }
+            if self.job.is_none() && self.signing_in.is_none() && self.stored.tokens.is_some() {
+                let stale = self.balance_at.is_none_or(|at| at.elapsed() > BALANCE_AGE);
+                if self.want_credits || (watching && stale) {
+                    self.read(ctx);
+                }
+            }
+            happened
         }
-        happened
     }
 
     /// Reads the credits (when asked) or else the balance, renewing the
     /// access token first if it is about to end.
+    #[cfg(not(target_arch = "wasm32"))]
     fn read(&mut self, ctx: &egui::Context) {
         let Some(tokens) = &self.stored.tokens else {
             return;
@@ -398,6 +444,7 @@ impl Account {
         }
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     fn start_refresh(&mut self, ctx: &egui::Context) {
         // Another window or tab of the editor may have renewed the session
         // already, spending the refresh token held here: presenting it again
@@ -441,6 +488,7 @@ impl Account {
         }));
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     fn apply(&mut self, outcome: Outcome, ctx: &egui::Context) -> Option<Happened> {
         match outcome {
             Outcome::Nothing => {}
@@ -462,18 +510,6 @@ impl Account {
                 if forget_client {
                     self.stored.client_id.clear();
                     self.keep();
-                }
-            }
-            #[cfg(target_arch = "wasm32")]
-            Outcome::Registered {
-                client_id,
-                redirect_uri,
-            } => {
-                self.stored.client_id = client_id;
-                self.stored.redirect_uri = redirect_uri;
-                self.keep();
-                if self.signing_in.is_some() {
-                    self.open_web_sign_in(ctx);
                 }
             }
             // Signed out while the renewal was out: it stays signed out.
@@ -585,28 +621,17 @@ impl Account {
         self.job = Some(job);
     }
 
-    /// Signing in from the browser: the client is registered for this page
-    /// once, then the consent page opens in a new tab.
+    /// Hosted cloud OAuth sign-in is disabled in the `wasm32` Nimi build.
     #[cfg(target_arch = "wasm32")]
-    fn start_sign_in(&mut self, ctx: &egui::Context) {
-        let Some(redirect_uri) = web::redirect_uri() else {
-            self.signing_in = None;
-            self.note =
-                Some(crate::i18n::tr("Esta página não consegue receber a entrada.").to_owned());
-            return;
-        };
-        if self.stored.client_id.is_empty() || self.stored.redirect_uri != redirect_uri {
-            self.register_web(ctx, redirect_uri);
-        } else {
-            self.open_web_sign_in(ctx);
-        }
+    #[allow(dead_code)]
+    fn start_sign_in(&mut self, _ctx: &egui::Context) {
+        self.signing_in = None;
+        self.sign_in_url = None;
     }
 
-    /// Avoid eager external OAuth registration on startup in Nimi local-first mode.
+    /// Hosted cloud OAuth registration is disabled in the `wasm32` Nimi build.
     #[cfg(target_arch = "wasm32")]
-    pub(crate) fn prepare(&mut self, _ctx: &egui::Context) {
-        self.load();
-    }
+    pub(crate) fn prepare(&mut self, _ctx: &egui::Context) {}
 
     #[cfg(not(target_arch = "wasm32"))]
     /// On the desktop the sign-in's own thread registers: nothing to do
@@ -615,90 +640,30 @@ impl Account {
         self.load();
     }
 
+    /// Hosted cloud OAuth client registration is disabled in `wasm32`.
     #[cfg(target_arch = "wasm32")]
-    fn register_web(&mut self, ctx: &egui::Context, redirect_uri: String) {
-        let call = hosted::register_call(BASE, &redirect_uri);
-        self.job = Some(spawn(call, ctx, move |answer| {
-            match answer.and_then(|(status, body)| hosted::read_client_id(status, &body)) {
-                Ok(client_id) => Outcome::Registered {
-                    client_id,
-                    redirect_uri,
-                },
-                Err(why) => Outcome::SignInFailed {
-                    why: crate::i18n::fill("Não foi possível entrar: {}", &[&why]),
-                    forget_client: false,
-                },
-            }
-        }));
+    #[allow(dead_code)]
+    fn register_web(&mut self, _ctx: &egui::Context, _redirect_uri: String) {
+        self.signing_in = None;
+        self.sign_in_url = None;
     }
 
+    /// Hosted cloud OAuth consent tab redirect is disabled in `wasm32`.
     #[cfg(target_arch = "wasm32")]
-    fn open_web_sign_in(&mut self, ctx: &egui::Context) {
-        let pkce = Pkce::new();
-        let state = hosted::new_state();
-        let url = hosted::authorize_url(
-            BASE,
-            &self.stored.client_id,
-            &self.stored.redirect_uri,
-            &pkce.challenge,
-            &state,
-        );
-        // A way back left from an older attempt carries another state, and
-        // is never taken for this one.
-        self.web = Some(WebSignIn {
-            pkce,
-            state,
-            client_id: self.stored.client_id.clone(),
-            redirect_uri: self.stored.redirect_uri.clone(),
-        });
-        ctx.open_url(egui::OpenUrl::new_tab(&url));
-        self.sign_in_url = Some(url);
+    #[allow(dead_code)]
+    fn open_web_sign_in(&mut self, _ctx: &egui::Context) {
+        self.signing_in = None;
+        self.sign_in_url = None;
     }
 
-    /// The way back, once the page that received it hands it over.
+    /// Hosted cloud OAuth callback polling is disabled in `wasm32`.
     #[cfg(target_arch = "wasm32")]
-    fn poll_web_callback(&mut self, ctx: &egui::Context) {
-        if self.job.is_some() || self.web.is_none() {
-            return;
-        }
-        let Some(query) = web::peek_callback() else {
-            return;
-        };
-        let Some(pending) = self.web.take() else {
-            return;
-        };
-        let back = hosted::parse_callback(&query, &pending.state, BASE);
-        // Taken only when it is this tab's: another tab's sign-in stays for
-        // that tab to find.
-        if back != Err(hosted::CallbackError::StateMismatch) {
-            web::clear_callback();
-        }
-        match back {
-            Ok(code) => {
-                let call = hosted::code_call(
-                    BASE,
-                    &pending.client_id,
-                    &code,
-                    &pending.pkce.verifier,
-                    &pending.redirect_uri,
-                );
-                let (client_id, redirect_uri) = (pending.client_id, pending.redirect_uri);
-                self.job = Some(spawn(call, ctx, move |answer| {
-                    exchanged(answer, client_id, redirect_uri)
-                }));
-            }
-            // Another tab's sign-in: this one keeps waiting for its own.
-            Err(hosted::CallbackError::StateMismatch) => self.web = Some(pending),
-            Err(error) => {
-                self.signing_in = None;
-                self.sign_in_url = None;
-                self.note = Some(callback_note(&error));
-            }
-        }
-    }
+    #[allow(dead_code)]
+    fn poll_web_callback(&mut self, _ctx: &egui::Context) {}
 }
 
 /// What a read answered: the body of a 200, or why not.
+#[cfg(not(target_arch = "wasm32"))]
 fn answered(answer: Result<(u16, String), String>) -> Result<String, Failure> {
     match answer {
         Ok((200, body)) => Ok(body),
@@ -709,6 +674,7 @@ fn answered(answer: Result<(u16, String), String>) -> Result<String, Failure> {
 }
 
 /// The tokens the code was traded for, kept with the client they belong to.
+#[cfg(not(target_arch = "wasm32"))]
 fn exchanged(
     answer: Result<(u16, String), String>,
     client_id: String,
@@ -733,6 +699,7 @@ fn exchanged(
 }
 
 /// What to tell the person when the way back brought no code.
+#[cfg(not(target_arch = "wasm32"))]
 fn callback_note(error: &hosted::CallbackError) -> String {
     match error {
         hosted::CallbackError::Denied => {
@@ -751,6 +718,7 @@ fn callback_note(error: &hosted::CallbackError) -> String {
 
 /// Sends `call` in the background; `finish` turns the answer into what the
 /// window reads.
+#[cfg(not(target_arch = "wasm32"))]
 fn spawn(
     call: Call,
     ctx: &egui::Context,
@@ -759,14 +727,8 @@ fn spawn(
     let job = Job::new();
     let slot = job.slot.clone();
     let ctx = ctx.clone();
-    #[cfg(not(target_arch = "wasm32"))]
     std::thread::spawn(move || {
         put(&slot, finish(native::send(&call)));
-        ctx.request_repaint();
-    });
-    #[cfg(target_arch = "wasm32")]
-    wasm_bindgen_futures::spawn_local(async move {
-        put(&slot, finish(web::send(&call).await));
         ctx.request_repaint();
     });
     job
@@ -975,74 +937,6 @@ mod native {
             body.len()
         );
         let _ = stream.flush();
-    }
-}
-
-#[cfg(target_arch = "wasm32")]
-mod web {
-    use wasm_bindgen::JsCast as _;
-
-    use crate::hosted::Call;
-
-    fn storage() -> Option<web_sys::Storage> {
-        web_sys::window()?.local_storage().ok().flatten()
-    }
-
-    /// This page's address, without its query: where the browser comes back.
-    pub(super) fn redirect_uri() -> Option<String> {
-        let location = web_sys::window()?.location();
-        let origin = location.origin().ok()?;
-        let path = location.pathname().ok()?;
-        Some(format!("{origin}{path}"))
-    }
-
-    /// The way back handed over by the page that received it, if any.
-    pub(super) fn peek_callback() -> Option<String> {
-        storage()?.get_item(super::CALLBACK_KEY).ok().flatten()
-    }
-
-    /// Takes the way back away, once the tab it belongs to has it.
-    pub(super) fn clear_callback() {
-        if let Some(storage) = storage() {
-            let _ = storage.remove_item(super::CALLBACK_KEY);
-        }
-    }
-
-    /// One call through the page's `fetch`.
-    pub(super) async fn send(call: &Call) -> Result<(u16, String), String> {
-        let told = |e: wasm_bindgen::JsValue| e.as_string().unwrap_or_else(|| format!("{e:?}"));
-        let options = web_sys::RequestInit::new();
-        options.set_method(if call.post { "POST" } else { "GET" });
-        options.set_mode(web_sys::RequestMode::Cors);
-        // A bearer token, never the site's cookie.
-        options.set_credentials(web_sys::RequestCredentials::Omit);
-        let headers = web_sys::Headers::new().map_err(told)?;
-        for (name, value) in &call.headers {
-            headers.set(name, value).map_err(told)?;
-        }
-        options.set_headers(&headers);
-        if let Some(body) = &call.body {
-            options.set_body(&wasm_bindgen::JsValue::from_str(body));
-        }
-        let request = web_sys::Request::new_with_str_and_init(&call.url, &options).map_err(told)?;
-        let window = web_sys::window().ok_or("no window")?;
-        let answer = wasm_bindgen_futures::JsFuture::from(window.fetch_with_request(&request))
-            .await
-            .map_err(|_| {
-                crate::i18n::tr(
-                    "o provedor não respondeu a esta página (rede, ou ele não aceita chamadas do navegador)",
-                )
-                .to_owned()
-            })?;
-        let response = answer
-            .dyn_into::<web_sys::Response>()
-            .map_err(|_| "the service answered something odd".to_owned())?;
-        let text = wasm_bindgen_futures::JsFuture::from(response.text().map_err(told)?)
-            .await
-            .map_err(told)?
-            .as_string()
-            .unwrap_or_default();
-        Ok((response.status(), text))
     }
 }
 
