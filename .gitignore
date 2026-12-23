@@ -1,6 +1,14 @@
 node_modules/
+target/
 dist/
 dist-web/
+public/pkg/
+public/assets/
+public/demo.newera
+public/render-worker.js
+web/editor/pkg/
+web/editor/assets/
+nimi-web-*.zip
 .nimi/local/
 .release/
 .vite/

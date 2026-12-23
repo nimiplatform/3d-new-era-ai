@@ -1,0 +1,25 @@
+[package]
+name = "newera-agent"
+description = "3D New Era AI: the editor's AI assistant, which draws with the same tools as the MCP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+# Still a lab crate (stage 0 of the built-in AI plan): not published to crates.io.
+publish = false
+
+[dependencies]
+newera-core.workspace = true
+newera-mcp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# The desktop's HTTP transport. In a browser the call goes out through `fetch`;
+# the request and answer format is the same and does not depend on it.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq = { version = "3.4.2", default-features = false, features = ["rustls"] }
+
+[lints]
+workspace = true

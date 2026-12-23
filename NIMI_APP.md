@@ -1,41 +1,37 @@
-# 3D New Era AI — Interactive 3D Scene & Parametric Model Studio
+# 3D New Era AI — 2D/3D Architectural Floor-Plan & Home Design CAD Studio
 
-3D New Era AI is a local-first interactive 3D scene studio and parametric model builder powered by Three.js WebGL. Compose architectural pavilions, dioramas, and geometric sculptures offline with real-time 3-point lighting and shadows, inspect and fine-tune transforms and PBR materials, switch studio environments, and export your creations to industry-standard `.glb`/`.gltf`, `.obj`, or `.json` files.
+3D New Era AI is the upstream open-source Rust/WebAssembly (`newera-editor-web`, v3.13.1, MIT OR Apache-2.0) architectural home design and floor-plan CAD editor running locally in Nimi Desktop and Hosted Web. Draw 2D architectural floor plans, furnish rooms with true-scale catalog items, inspect live 3D WebGPU/WebGL views, check ergonomics, generate joinery cut lists and bills of quantities, and import or export authentic `.newera` and Sweet Home 3D (`.sh3d`) projects — all locally with zero external server or mandatory account.
 
 ## First Steps
 
-1. **Orbit the live 3D studio immediately** — 3D New Era AI opens offline with three ready-to-explore showcase scenes (*Minimalist Architectural Pavilion*, *Floating Crystal Observatory*, and *Cyberpunk Desk Diorama*). Drag to orbit, right-drag to pan, scroll to zoom, or jump between **Iso**, **Front**, and **Top** camera presets. No sign-in is required.
-2. **Build & edit parametric geometry** — Add Boxes, Spheres, Cylinders, Cones, Torus rings, Torus Knots, Icosahedrons, Extruded Arches, and Stepped Pedestals from the toolbar or Scene Graph. Click any object in the 3D viewport or Scene Graph to duplicate, hide, delete, or edit its **Position**, **Rotation**, **Scale**, and **PBR Material** (base color, metalness, roughness, emissive glow, opacity, and wireframe).
-3. **Shape the atmosphere** — Switch between **Studio Day**, **Neon Cyber**, **Sunset Warm**, and **Clay Render** lighting presets, toggle global wireframe inspection or auto-rotate turntable mode, and create or duplicate projects in your local Scene Library.
-4. **Export anywhere** — Click **Export GLB** (or **GLTF**), **Export OBJ**, or **JSON Backup / Import** to move your 3D models into Blender, Rhino, Unreal Engine, Unity, or another device.
+1. **Open the bundled demo floor plan immediately** — 3D New Era AI starts locally in guest-preview mode with the upstream sample apartment (`demo.newera`) rendered directly by the Rust `eframe`/`egui`/`wgpu` WebAssembly engine. No sign-in is required.
+2. **Design in synchronized 2D & 3D** — Draw and edit walls, rooms, doors, windows, stairs, cabinetry, and true-scale furniture directly in the native CAD viewport. Inspect joinery cut lists, brickwork/tiling/painting estimates, ergonomics diagnostics, and photorealistic renders.
+3. **Import and export real `.newera` and `.sh3d` projects** — Use the CAD editor's File menu or open the **AI & .newera** drawer in the bottom-right corner to load existing `.newera` or Sweet Home 3D (`.sh3d`) files and export authentic `.newera` archives that reopen cleanly in both Nimi and upstream 3D New Era AI.
 
-## Optional AI 3D Scene Architect (Nimi Runtime)
+## Optional AI Floor-Plan Architect (Nimi Runtime)
 
-Open the on-demand **AI Scene Architect** drawer from the top studio bar whenever you want generative assistance routed through your connected Nimi PC (`scene_architect` slot):
+Click the bottom-right **AI & .newera** button whenever you want on-demand architectural co-editing powered by your connected Nimi PC (`scene_architect` slot):
 
-- **Text → 3D Procedural Scene Generator** — Describe an object, interior, or diorama in plain language (for example, *"A glowing Japanese torii gate with stone lanterns on a mossy island"*). The model outputs validated parametric 3D meshes, transforms, PBR materials, and lighting that you can load into the live viewport (replace or append) with one click.
-- **Lighting & Material Art Director** — Analyze your active scene and generate a cohesive color palette, metalness/roughness finish profile, and 3-point lighting preset, then apply the palette directly to your scene with one click.
+- **Natural-Language Floor-Plan Actions** — Describe layout or furnishing changes (for example, *"Add a bedroom desk and chair in the guest room"* or *"Add a 3.5m partition wall"*). The assistant reads your live `.newera` project summary and generates validated `newera-agent` CAD tool calls (`create`, `place`, `layout`, `modify`, `delete`, etc.).
+- **Explicit Review & Apply** — Review the proposed CAD operations before applying them directly to the live Rust `SharedDocument`, or keep editing manually in the 2D/3D canvas at any time.
 
-If Nimi is not connected or the `scene_architect` slot is not configured yet, triggering an AI generation opens Nimi Center to guide setup without clearing or altering your active 3D scene or local library.
-
-## Cross-App 3D Scenes Integration
-
-When connected to Nimi Runtime, 3D New Era AI passively registers the local partner service `io.github.nimiplatform.3d-new-era-ai.scenes.v1` (**3D New Era AI · 3D Scene Studio**) so permitted Nimi Apps can read your local scene library catalog (`scenes.list_projects`) and detailed scene geometry/material summaries (`scenes.get_summary`). Permissions are managed in Nimi Home, and the service unregisters automatically whenever your Nimi session disconnects or is revoked.
+If Nimi is not connected or the `scene_architect` slot is unconfigured, invoking AI assistance opens Nimi Center to guide setup without disturbing or clearing your active `.newera` project.
 
 ## Data & Privacy
 
-- All 3D scene projects, parametric meshes, material settings, lighting presets, and theme preferences are stored locally in your browser's `localStorage` on this device.
-- No 3D scenes, exports, or usage telemetry are uploaded to third-party servers by this App.
-- Only the prompt or active scene summary you explicitly submit inside the **AI Scene Architect** drawer is sent to your configured Nimi Runtime model.
+- All `.newera` / `.sh3d` floor-plan processing, 3D rendering, and browser auto-recovery snapshots run 100% locally in WebAssembly on your device.
+- Upstream Google Analytics, Sentry reporting, and automatic external MCP relay connections are stripped/disabled in this Nimi adaptation (`publisher_direct_external_network: false`).
+- Your open CAD project and local browser recovery data belong to you and are never deleted on Nimi disconnect, sign-out, or revocation. Only private AI chat history in the Nimi drawer is cleared on sign-out, revocation, or account switch.
+- Only the explicit prompt and active floor-plan summary you submit inside the **AI & .newera** drawer are sent to your configured Nimi Runtime model.
 
 ## Limitations
 
-- This local-first Nimi App runs entirely in the browser via Three.js WebGL and does not bundle the upstream desktop Rust raytracer, MCP server, or cloud connector.
-- AI scene generation builds procedural assemblies from the studio's nine parametric geometry primitives; complex organic sculpting or texture painting should be refined after exporting `.glb` or `.obj` to a dedicated 3D DCC tool.
-- Exported `.glb`, `.gltf`, `.obj`, and `.json` files do not embed an AI provenance watermark; review AI-assisted scenes before publishing.
+- Requires a browser/webview supporting WebGPU or WebGL2 + WebAssembly (Chrome, Edge, Safari, or Nimi Desktop Electron).
+- Desktop-only native file-system MCP server and native AVI video encoding from the upstream Rust CLI binary are not bundled in the browser WASM build; use the built-in browser render worker and `.newera` file export instead.
+- Exported `.newera` files do not embed AI provenance watermarks; review AI-assisted architectural edits before construction or publication.
 
 ## Help & Upstream Project
 
-- 3D New Era AI Nimi adaptation & issue tracker: https://github.com/nimiplatform/3d-new-era-ai/issues
-- Upstream 3D New Era AI project (MIT OR Apache-2.0): https://github.com/3dneweraai/3d-new-era-ai
-- Upstream 3D New Era AI website: https://3dneweraai.com
+- Upstream baseline: `3dneweraai/3d-new-era-ai` v3.13.1 (`3b9bf59`, dual-licensed `MIT OR Apache-2.0`)
+- Nimi adaptation repository & issues: https://github.com/nimiplatform/3d-new-era-ai/issues
+- Upstream repository: https://github.com/3dneweraai/3d-new-era-ai

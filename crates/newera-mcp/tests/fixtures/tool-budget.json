@@ -1,0 +1,354 @@
+{
+  "total": 133878,
+  "instructions": 2427,
+  "tools": {
+    "accept": {
+      "total": 1455,
+      "description": 441,
+      "input": 553,
+      "output": 262
+    },
+    "annotations": {
+      "total": 1746,
+      "description": 887,
+      "input": 347,
+      "output": 300
+    },
+    "arrange": {
+      "total": 2916,
+      "description": 822,
+      "input": 1679,
+      "output": 203
+    },
+    "background": {
+      "total": 1478,
+      "description": 437,
+      "input": 776,
+      "output": 76
+    },
+    "cabinet_run": {
+      "total": 2772,
+      "description": 824,
+      "input": 1430,
+      "output": 294
+    },
+    "cameras": {
+      "total": 472,
+      "description": 130,
+      "input": 46,
+      "output": 112
+    },
+    "catalog": {
+      "total": 1505,
+      "description": 661,
+      "input": 479,
+      "output": 163
+    },
+    "create": {
+      "total": 9387,
+      "description": 513,
+      "input": 8397,
+      "output": 255
+    },
+    "cut_list": {
+      "total": 1908,
+      "description": 763,
+      "input": 643,
+      "output": 337
+    },
+    "delete": {
+      "total": 1191,
+      "description": 312,
+      "input": 386,
+      "output": 294
+    },
+    "disciplines": {
+      "total": 1116,
+      "description": 493,
+      "input": 152,
+      "output": 267
+    },
+    "edit_annotations": {
+      "total": 2689,
+      "description": 948,
+      "input": 959,
+      "output": 551
+    },
+    "edit_background": {
+      "total": 3252,
+      "description": 471,
+      "input": 2346,
+      "output": 203
+    },
+    "edit_cameras": {
+      "total": 1657,
+      "description": 343,
+      "input": 894,
+      "output": 203
+    },
+    "edit_disciplines": {
+      "total": 1698,
+      "description": 762,
+      "input": 441,
+      "output": 267
+    },
+    "edit_electrical": {
+      "total": 4729,
+      "description": 985,
+      "input": 2721,
+      "output": 785
+    },
+    "edit_history": {
+      "total": 1367,
+      "description": 400,
+      "input": 343,
+      "output": 403
+    },
+    "edit_home": {
+      "total": 4207,
+      "description": 471,
+      "input": 3329,
+      "output": 203
+    },
+    "edit_levels": {
+      "total": 1824,
+      "description": 575,
+      "input": 844,
+      "output": 203
+    },
+    "edit_library": {
+      "total": 1717,
+      "description": 340,
+      "input": 942,
+      "output": 203
+    },
+    "edit_lighting": {
+      "total": 1095,
+      "description": 284,
+      "input": 399,
+      "output": 191
+    },
+    "edit_model": {
+      "total": 4772,
+      "description": 1039,
+      "input": 3317,
+      "output": 203
+    },
+    "edit_plumbing": {
+      "total": 2419,
+      "description": 813,
+      "input": 810,
+      "output": 592
+    },
+    "edit_variants": {
+      "total": 1020,
+      "description": 235,
+      "input": 343,
+      "output": 226
+    },
+    "edit_video": {
+      "total": 2008,
+      "description": 338,
+      "input": 1187,
+      "output": 258
+    },
+    "edit_walls": {
+      "total": 1645,
+      "description": 619,
+      "input": 610,
+      "output": 203
+    },
+    "electrical": {
+      "total": 2091,
+      "description": 930,
+      "input": 493,
+      "output": 463
+    },
+    "embed": {
+      "total": 2057,
+      "description": 601,
+      "input": 907,
+      "output": 329
+    },
+    "ergonomics": {
+      "total": 2893,
+      "description": 1003,
+      "input": 1362,
+      "output": 345
+    },
+    "export": {
+      "total": 2154,
+      "description": 383,
+      "input": 1128,
+      "output": 442
+    },
+    "feedback": {
+      "total": 2505,
+      "description": 898,
+      "input": 1276,
+      "output": 110
+    },
+    "file": {
+      "total": 916,
+      "description": 251,
+      "input": 261,
+      "output": 203
+    },
+    "fit_roof": {
+      "total": 1176,
+      "description": 375,
+      "input": 357,
+      "output": 231
+    },
+    "history": {
+      "total": 466,
+      "description": 152,
+      "input": 46,
+      "output": 90
+    },
+    "home": {
+      "total": 2462,
+      "description": 594,
+      "input": 1218,
+      "output": 481
+    },
+    "joinery": {
+      "total": 3473,
+      "description": 1196,
+      "input": 1786,
+      "output": 295
+    },
+    "layout": {
+      "total": 2307,
+      "description": 927,
+      "input": 424,
+      "output": 779
+    },
+    "levels": {
+      "total": 465,
+      "description": 174,
+      "input": 46,
+      "output": 76
+    },
+    "library": {
+      "total": 840,
+      "description": 386,
+      "input": 155,
+      "output": 109
+    },
+    "lighting": {
+      "total": 1278,
+      "description": 554,
+      "input": 332,
+      "output": 211
+    },
+    "materials": {
+      "total": 462,
+      "description": 98,
+      "input": 33,
+      "output": 127
+    },
+    "measure": {
+      "total": 3030,
+      "description": 756,
+      "input": 1790,
+      "output": 302
+    },
+    "model": {
+      "total": 2730,
+      "description": 1114,
+      "input": 754,
+      "output": 666
+    },
+    "move": {
+      "total": 2309,
+      "description": 223,
+      "input": 1098,
+      "output": 793
+    },
+    "place": {
+      "total": 7944,
+      "description": 1043,
+      "input": 5768,
+      "output": 896
+    },
+    "plugins": {
+      "total": 405,
+      "description": 113,
+      "input": 46,
+      "output": 76
+    },
+    "plumbing": {
+      "total": 1338,
+      "description": 702,
+      "input": 163,
+      "output": 274
+    },
+    "quantities": {
+      "total": 7636,
+      "description": 909,
+      "input": 4664,
+      "output": 1884
+    },
+    "render_3d": {
+      "total": 2897,
+      "description": 1149,
+      "input": 1483,
+      "output": 85
+    },
+    "render_photo": {
+      "total": 1950,
+      "description": 498,
+      "input": 1076,
+      "output": 197
+    },
+    "render_plan": {
+      "total": 1742,
+      "description": 470,
+      "input": 995,
+      "output": 85
+    },
+    "rules": {
+      "total": 871,
+      "description": 390,
+      "input": 200,
+      "output": 77
+    },
+    "run_plugin": {
+      "total": 1245,
+      "description": 416,
+      "input": 210,
+      "output": 423
+    },
+    "sessions": {
+      "total": 535,
+      "description": 183,
+      "input": 33,
+      "output": 134
+    },
+    "show_plan": {
+      "total": 795,
+      "description": 274,
+      "input": 33,
+      "output": 175
+    },
+    "update": {
+      "total": 9826,
+      "description": 1001,
+      "input": 7685,
+      "output": 939
+    },
+    "variants": {
+      "total": 447,
+      "description": 142,
+      "input": 46,
+      "output": 76
+    },
+    "video": {
+      "total": 529,
+      "description": 128,
+      "input": 46,
+      "output": 173
+    }
+  }
+}

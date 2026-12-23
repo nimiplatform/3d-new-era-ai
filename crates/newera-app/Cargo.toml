@@ -1,0 +1,79 @@
+[package]
+name = "newera-app"
+description = "Desktop editor for 3D New Era AI: catalog, 2D floor plan and native 3D view"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+# The assistant's sign-in to the project's credits (OAuth with PKCE S256).
+base64.workspace = true
+bytemuck.workspace = true
+eframe = { workspace = true, features = ["persistence"] }
+getrandom = "0.4"
+# egui 0.37 leaves its emoji fonts out by default; the window writes ⚠ and
+# other symbols in plain text, which would otherwise show as boxes.
+egui = { version = "0.38.0", features = ["monochrome_emoji_fonts"] }
+glam.workspace = true
+image.workspace = true
+newera-agent.workspace = true
+newera-catalog.workspace = true
+newera-core.workspace = true
+newera-ergonomics.workspace = true
+newera-joinery.workspace = true
+newera-quantities.workspace = true
+newera-sh3d.workspace = true
+newera-draw.workspace = true
+newera-render.workspace = true
+serde_json.workspace = true
+rfd = "0.18"
+serde.workspace = true
+sha2 = "0.11"
+tracing.workspace = true
+url = "2"
+web-time = "1.1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The assistant's key, in the system keychain (Keychain, Credential Manager,
+# Secret Service through zbus: no C library to link).
+keyring = "4.2"
+newera-plugins.workspace = true
+newera-telemetry.workspace = true
+# The window's device made before the window, on a Mac (`gpu.rs`).
+pollster = "1.0"
+# The sign-in and the credits, from a thread that can wait on the network.
+ureq = { version = "3.4.2", default-features = false, features = ["rustls"] }
+
+# The window through X11 when Wayland's OpenGL finds no surface (`gpu.rs`):
+# eframe's own winit, with its features.
+[target.'cfg(target_os = "linux")'.dependencies]
+winit = { version = "0.30.13", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The tab can close at any moment: the project is mirrored into the browser's
+# own storage, and that storage takes text.
+js-sys = "0.3"
+wasm-bindgen = "0.2.128"
+wasm-bindgen-futures = "0.4.78"
+web-sys = { version = "0.3", features = [
+    "Blob", "BlobPropertyBag", "console", "Document", "Element", "ErrorEvent", "Headers", "HtmlAnchorElement",
+    "HtmlCanvasElement", "Location", "MessageEvent", "Navigator", "Request",
+    "RequestCredentials", "RequestInit", "RequestMode", "Response", "Url", "UrlSearchParams",
+    "Storage", "WebSocket", "Window", "Worker", "WorkerOptions", "WorkerType", "DedicatedWorkerGlobalScope",
+] }
+# In a browser the tools are called straight, with no session and no socket of
+# their own: the protocol is spoken by the relay in front of the tab.
+newera-mcp.workspace = true
+# The sign-in's randomness comes from the page.
+getrandom = { version = "0.4", features = ["wasm_js"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.0", features = ["eframe", "wgpu", "snapshot"] }
+# Reads the Chinese font in a test, to check it draws every Chinese label.
+ttf-parser = "0.25"

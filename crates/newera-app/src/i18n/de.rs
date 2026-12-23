@@ -1,0 +1,1689 @@
+//! German editor catalog, keyed by the original Portuguese text.
+
+#[allow(clippy::too_many_lines, clippy::match_same_arms)]
+pub(super) fn translation(pt: &str) -> Option<&'static str> {
+    Some(match pt {
+        " · arco" => " · Bogen",
+        " (cópia)" => " (Kopie)",
+        "Nova casa" => "Neues Projekt",
+        "Versão {}" => "Version {}",
+        "A tarefa termina sozinha em segundo plano; o resultado é descartado." => {
+            "Die Aufgabe läuft im Hintergrund zu Ende. Das Ergebnis wird verworfen."
+        }
+        "Abrindo imagens e modelos" => "Bilder und Modelle werden geöffnet …",
+        "Abrindo projeto" => "Projekt wird geöffnet …",
+        "Desenhando a planta" => "Grundriss wird gezeichnet …",
+        "Exportando" => "Export läuft …",
+        "Extraindo imagens e modelos" => "Bilder und Modelle werden extrahiert …",
+        "Forçar e encerrar a espera" => "Wartevorgang sofort beenden",
+        "Gravando o projeto" => "Projektdatei wird geschrieben …",
+        "Guardando imagens e modelos" => "Bilder und Modelle werden gespeichert …",
+        "Importando modelo" => "Modell wird importiert …",
+        "Lendo o arquivo" => "Datei wird gelesen …",
+        "Lendo o projeto" => "Projekt wird gelesen …",
+        "Montando o modelo 3D" => "3D-Modell wird aufgebaut …",
+        "Parando…" => "Vorgang wird beendet …",
+        "Salvando projeto" => "Projekt wird gespeichert …",
+        "Trabalhando…" => "Vorgang läuft …",
+        "⚠ Espera encerrada — a tarefa termina em segundo plano." => {
+            "⚠ Warten beendet. Die Aufgabe läuft im Hintergrund weiter."
+        }
+        "Ajustar ao telhado" => "An das Dach anpassen",
+        "Código de obras" => "Örtliche Bauvorschriften",
+        "Embutir peça no móvel selecionado" => "Element in das ausgewählte Möbelstück einbauen",
+        "Embutido:" => "Eingebaut:",
+        "Armários na parede" => "Schränke entlang der Wand",
+        "Armários na parede…" => "Schränke entlang der Wand …",
+        "Lista de corte…" => "Zuschnittliste …",
+        "Lista de corte" => "Zuschnittliste",
+        "Nenhuma marcenaria neste pavimento: crie armários (Planta → Armários na parede…) ou desenhe um grupo com chapas." => {
+            "Keine Schreinerarbeiten in diesem Geschoss: Schränke anlegen (Grundriss → Schränke entlang der Wand …) oder eine Gruppe aus Platten zeichnen."
+        }
+        "{} peça de marcenaria|{} peças de marcenaria" => {
+            "{} Schreinerarbeit|{} Schreinerarbeiten"
+        }
+        "{} grupo desenhado|{} grupos desenhados" => "{} gezeichnete Gruppe|{} gezeichnete Gruppen",
+        "{} e {}." => "{} und {}.",
+        "Salvar como" => "Speichern als",
+        "CSV: a tabela para a planilha ou o serviço de corte. DXF e SVG: as peças dispostas nas chapas, para a seccionadora ou o CNC." => {
+            "CSV: die Tabelle für eine Tabellenkalkulation oder einen Zuschnittservice. DXF und SVG: die Teile auf den Platten angeordnet, für die Formatkreissäge oder die CNC."
+        }
+        "Chapa da marcenaria" => "Platte der Werkstatt",
+        "Serra" => "Sägeschnitt",
+        "Refilo por lado" => "Besäumung je Seite",
+        "{}: {}" => "{}: {}",
+        "Instalações" => "Haustechnik",
+        "Quantitativos…" => "Mengenermittlung …",
+        "Papel de parede" => "Tapete",
+        "Nenhuma parede para revestir: marque os cômodos acima." => {
+            "Keine Wände zu bekleben: Räume oben ankreuzen."
+        }
+        "Salvar plano de corte (CSV)" => "Zuschnittplan speichern (CSV)",
+        "Nenhum cômodo neste pavimento." => "Keine Räume in diesem Geschoss.",
+        "Rolo" => "Rolle",
+        "Estampa" => "Muster",
+        "Sem encaixe" => "Ansatzfrei",
+        "Encaixe reto" => "Gerader Ansatz",
+        "Encaixe desencontrado" => "Versetzter Ansatz",
+        "Rapport" => "Rapport",
+        "Sobra para corte" => "Schnittzugabe",
+        "Faixa livre sob o teto" => "Freier Streifen unter der Decke",
+        "Rolos de reserva" => "Reserverollen",
+        "Revestir atrás da marcenaria" => "Hinter Einbaumöbeln tapezieren",
+        "Revestir entre os armários da cozinha" => "Zwischen den Küchenschränken tapezieren",
+        "{} rolo|{} rolos" => "{} Rolle|{} Rollen",
+        "{} m² de parede, {} m² de papel, {}% de perda." => {
+            "{} m² Wand, {} m² Tapete, {} % Verschnitt."
+        }
+        "Sem perda nenhuma seriam {}." => "Ganz ohne Verschnitt wären es {}.",
+        "Parede curva não medida: {} em {}" => "Gekrümmte Wand nicht gemessen: {} in {}",
+        "Cômodo" => "Raum",
+        "Parede" => "Wand",
+        "Faixas" => "Bahnen",
+        "Plano de corte" => "Zuschnittplan",
+        "Rolo {}: {} cm usados" => "Rolle {}: {} cm verbraucht",
+        "da sobra" => "aus einem Rest",
+        "Portas, janelas e marcenaria descontadas; os pedaços acima e abaixo das janelas saem das sobras dos rolos." => {
+            "Türen, Fenster und Einbaumöbel sind abgezogen; die Stücke über und unter den Fenstern kommen aus den Rollenresten."
+        }
+        "Plano de corte salvo em {}" => "Zuschnittplan gespeichert unter {}",
+        "Parede norte" => "Nordwand",
+        "Parede leste" => "Ostwand",
+        "Parede sul" => "Südwand",
+        "Parede oeste" => "Westwand",
+        "Teto tensionado" => "Spanndecke",
+        "Anel Ø {} cm para spot" => "Ring Ø {} cm für Spot",
+        "Base {}×{} cm para painel" => "Rahmen {}×{} cm für Panel",
+        "Base com gancho para pendente ou plafon" => "Hakenplatte für Pendel- oder Deckenleuchte",
+        "Filme" => "Folie",
+        "Barras de perfil de {} cm" => "Profilstangen à {} cm",
+        "Inserto de acabamento" => "Abdeckeinlage",
+        "Fixações do perfil" => "Profilbefestigungen",
+        "Cantos internos" => "Innenecken",
+        "Cantos externos" => "Außenecken",
+        "Passagens de tubo" => "Rohrdurchführungen",
+        "Largura do filme" => "Folienbreite",
+        "Barra de perfil" => "Profilstange",
+        "Rebaixo mínimo" => "Mindestabhängung",
+        "Nenhum teto para calcular: marque os cômodos acima." => {
+            "Keine Decke zu berechnen: Räume oben ankreuzen."
+        }
+        "Salvar lista de compras (CSV)" => "Einkaufsliste speichern (CSV)",
+        "{} m² de teto" => "{} m² Decke",
+        "{} m² de filme, {} m de emendas, {} m de perfil e inserto." => {
+            "{} m² Folie, {} m Nähte, {} m Profil und Einlage."
+        }
+        "{} de {} cm (sem perda seriam {}), {} fixações, {} cantos internos e {} externos." => {
+            "{} à {} cm (ohne Verschnitt {}), {} Befestigungen, {} Innen- und {} Außenecken."
+        }
+        "{} barra|{} barras" => "{} Stange|{} Stangen",
+        "Perímetro" => "Umfang",
+        "Panos de filme" => "Folienbahnen",
+        "Emendas" => "Nähte",
+        "Rebaixo" => "Abhängung",
+        "Altura final" => "Fertighöhe",
+        "Plataformas para as luminárias" => "Montageplatten für die Leuchten",
+        "{} tubo atravessa o teto|{} tubos atravessam o teto" => {
+            "{} Rohr geht durch die Decke|{} Rohre gehen durch die Decke"
+        }
+        "{}: teto inclinado, área medida na inclinação." => {
+            "{}: geneigte Decke, Fläche in der Neigung gemessen."
+        }
+        "O rebaixo cresce onde há spots embutidos (7 cm) ou painéis (6 cm). Os panos seguem a direção com menos emendas." => {
+            "Die Abhängung wächst bei Einbauspots (7 cm) oder Panels (6 cm). Die Bahnen laufen in der Richtung mit den wenigsten Nähten."
+        }
+        "Lista salva em {}" => "Liste gespeichert unter {}",
+        "Guarnições e batentes" => "Türverkleidung und Futter",
+        "Nenhuma porta nos cômodos marcados." => "Keine Türen in den angekreuzten Räumen.",
+        "Canto da guarnição" => "Ecken der Bekleidung",
+        "Cortado a 45°" => "Auf Gehrung (45°)",
+        "Travessa sobre os montantes" => "Querstück auf den Seitenteilen",
+        "Recuo da guarnição" => "Rücksprung der Bekleidung",
+        "Profundidade do batente" => "Zargentiefe",
+        "Aumentos de batente" => "Futterverbreiterungen",
+        "Incluir vãos sem porta" => "Auch Öffnungen ohne Tür",
+        "{} porta|{} portas" => "{} Tür|{} Türen",
+        "Guarnições: {} de {} cm." => "Bekleidungen: {} à {} cm.",
+        "Aumentos de batente de {} cm: {} de {} cm." => "Futterbretter {} cm: {} à {} cm.",
+        "Peça de {} cm maior que a barra: compre barras mais longas." => {
+            "Teil von {} cm länger als die Stange: längere Stangen kaufen."
+        }
+        "Vão" => "Öffnung",
+        "Lados" => "Seiten",
+        "Aumento" => "Futter",
+        "Cada lado da parede com um cômodo desenhado leva guarnição; o aumento de batente cobre o que a parede tem além do batente." => {
+            "Jede Wandseite mit gezeichnetem Raum bekommt eine Bekleidung; das Futter deckt die Wand jenseits der Zarge."
+        }
+        "Guarnições de {} cm" => "Bekleidungen à {} cm",
+        "Aumentos de batente de {} × {} cm" => "Futterbretter {} × {} cm",
+        "Cortinas e persianas" => "Vorhänge und Rollos",
+        "Nenhuma janela nos cômodos marcados." => "Keine Fenster in den angekreuzten Räumen.",
+        "Varão de {} cm" => "Gardinenstange {} cm",
+        "Suportes do varão" => "Stangenhalter",
+        "Tecido da cortina" => "Vorhangstoff",
+        "Voal" => "Gardine",
+        "Fita franzidora" => "Faltenband",
+        "Ganchos" => "Haken",
+        "Persiana {} × {} cm" => "Rollo {} × {} cm",
+        "franzido" => "Raffung",
+        "Cortinas" => "Vorhänge",
+        "Persianas" => "Rollos",
+        "Varão" => "Stange",
+        "No teto" => "An der Decke",
+        "Acima da janela" => "Über dem Fenster",
+        "passa" => "Überstand",
+        "Cortina até" => "Vorhänge bis",
+        "O piso" => "Zum Boden",
+        "Abaixo do peitoril" => "Unter die Fensterbank",
+        "Persiana sobre o vão" => "Rollo über die Öffnung",
+        "{} janela|{} janelas" => "{} Fenster|{} Fenster",
+        "Varões: {}; {} suportes." => "Stangen: {}; {} Halter.",
+        "Tecido: {} m de cortina, {} m de voal. Fita: {} m, {} ganchos." => {
+            "Stoff: {} m Vorhang, {} m Gardine. Band: {} m, {} Haken."
+        }
+        "Persianas: {}." => "Rollos: {}.",
+        "Queda" => "Fallhöhe",
+        "Cortina" => "Vorhang",
+        "Persiana" => "Rollo",
+        "O varão passa da janela dos dois lados, sem passar da parede. Tecido mais largo que a queda é cortado no comprimento, como o voal; o mais estreito, em panos da altura, com barra e bainha." => {
+            "Die Stange reicht auf beiden Seiten über das Fenster, aber nicht über die Wand. Stoff, der breiter als die Fallhöhe ist, wird längs geschnitten wie Gardinen; schmalerer in Bahnen der Höhe, mit Kopf und Saum."
+        }
+        "Nada para pintar: marque os cômodos e as paredes ou os tetos acima." => {
+            "Nichts zu streichen: Räume und Wände oder Decken oben ankreuzen."
+        }
+        "demãos" => "Anstriche",
+        "Tetos" => "Decken",
+        "Fundo preparador" => "Grundierung",
+        "Paredes a partir de" => "Wände ab",
+        "Perda" => "Verlust",
+        "Pintar os requadros" => "Laibungen streichen",
+        "Pintar atrás da marcenaria" => "Hinter Einbaumöbeln streichen",
+        "{} m² de parede e {} m² de teto" => "{} m² Wand und {} m² Decke",
+        "Tinta de parede: {} l: {}." => "Wandfarbe: {} l: {}.",
+        "Tinta de teto: {} l: {}." => "Deckenfarbe: {} l: {}.",
+        "Fundo preparador: {} l: {}." => "Grundierung: {} l: {}.",
+        "Requadros" => "Laibungen",
+        "Portas, janelas, vãos e marcenaria descontados; os requadros das janelas do lado do cômodo somados. Paredes de banheiros e lavanderias ficam para o azulejo. As latas são a combinação que sobra menos." => {
+            "Türen, Fenster, Öffnungen und Einbaumöbel abgezogen; die raumseitigen Fensterlaibungen hinzugerechnet. Wände von Bädern und Waschküchen bleiben den Fliesen. Die Eimer sind die Mischung mit dem geringsten Rest."
+        }
+        "Tinta de parede, lata de {} l" => "Wandfarbe, Eimer {} l",
+        "Tinta de teto, lata de {} l" => "Deckenfarbe, Eimer {} l",
+        "Fundo preparador, lata de {} l" => "Grundierung, Eimer {} l",
+        "Contrapiso e concreto" => "Estrich und Beton",
+        "Concreto" => "Beton",
+        "Lajes" => "Decken",
+        "Pilares e sapatas" => "Stützen und Fundamente",
+        "Vigas de concreto" => "Betonbalken",
+        "Contrapiso" => "Estrich",
+        "Mistura" => "Mischung",
+        "Pronta em sacos" => "Fertigmischung in Säcken",
+        "Cimento e areia na obra" => "Zement und Sand vor Ort",
+        "Consumo e saco" => "Verbrauch und Sack",
+        "Traço e saco de cimento" => "Mischverhältnis und Zementsack",
+        "Tela no contrapiso" => "Matte im Estrich",
+        "Laje" => "Decke",
+        "Viga" => "Balken",
+        "Contrapiso pronto, saco de {} kg" => "Fertigestrich, Sack {} kg",
+        "Cimento, saco de {} kg" => "Zement, Sack {} kg",
+        "Areia" => "Sand",
+        "Lona plástica" => "Folie",
+        "Fita de borda" => "Randdämmstreifen",
+        "Tela" => "Matte",
+        "Cimento para concreto, saco de {} kg" => "Zement für Beton, Sack {} kg",
+        "Areia para concreto" => "Sand für Beton",
+        "Brita" => "Kies",
+        "Aço (estimativa)" => "Stahl (Schätzung)",
+        "Contrapiso: {} m², {} m³" => "Estrich: {} m², {} m³",
+        "Mistura pronta: {} kg, {} sacos de {} kg." => "Fertigmischung: {} kg, {} Säcke à {} kg.",
+        "Cimento: {} kg, {} sacos de {} kg; areia: {} m³." => {
+            "Zement: {} kg, {} Säcke à {} kg; Sand: {} m³."
+        }
+        "Lona plástica: {} m². Fita de borda: {} m." => "Folie: {} m². Randdämmstreifen: {} m.",
+        "Tela: {} m²." => "Matte: {} m².",
+        "Concreto: {} m³" => "Beton: {} m³",
+        "Elemento" => "Element",
+        "Quantidade" => "Anzahl",
+        "Volume" => "Volumen",
+        "Na obra (1:2:3): {} sacos de cimento de {} kg, {} m³ de areia, {} m³ de brita, {} l de água." => {
+            "Vor Ort (1:2:3): {} Säcke Zement à {} kg, {} m³ Sand, {} m³ Kies, {} l Wasser."
+        }
+        "Aço: cerca de {} kg." => "Stahl: etwa {} kg.",
+        "Contrapiso sobre o piso de cada cômodo dentro das paredes. Concreto das lajes de cada pavimento até a face externa das paredes, dos pilares e sapatas desenhados e, se marcadas, das vigas. O aço é a taxa usual de cada elemento: confirme com o projeto estrutural." => {
+            "Estrich auf dem Boden jedes Raums innerhalb seiner Wände. Beton der Decke jedes Geschosses bis zur Außenseite der Wände, der gezeichneten Stützen und Fundamente und, wenn angekreuzt, der Balken. Der Stahl ist der übliche Satz je Element: mit der Statik abgleichen."
+        }
+        "Alvenaria" => "Mauerwerk",
+        "Nenhuma parede para assentar." => "Keine Wände zu mauern.",
+        "Argamassa de assentamento, saco de {} kg" => "Mauermörtel, Sack {} kg",
+        "Vergas e contravergas" => "Stürze und Brüstungsriegel",
+        "Drywall" => "Trockenbau",
+        "Vidro" => "Glas",
+        "Madeira" => "Holz",
+        "Reboco das duas faces" => "Putz beidseitig",
+        "Argamassa" => "Mörtel",
+        "Vergas passam do vão" => "Sturzauflager",
+        "{} m² de alvenaria" => "{} m² Mauerwerk",
+        "{}: {} m², {} peças." => "{}: {} m², {} Stück.",
+        "Argamassa: {} m³, {} kg, {} sacos de {} kg." => "Mörtel: {} m³, {} kg, {} Säcke à {} kg.",
+        "Vergas e contravergas: {} m em {} peças." => {
+            "Stürze und Brüstungsriegel: {} m in {} Stück."
+        }
+        "Não assentadas: {} m² de {}." => "Nicht gemauert: {} m² {}.",
+        "Tijolo ou bloco" => "Ziegel oder Block",
+        "Peças" => "Stück",
+        "Paredes pela linha de centro e altura média, menos portas, janelas e vãos. * Parede sem tipo: tijolo cerâmico pela espessura do núcleo, sem o reboco. Vergas e contravergas passam do vão dos dois lados." => {
+            "Wände entlang der Achse und mittleren Höhe, abzüglich Türen, Fenster und Öffnungen. * Wand ohne Typ: Ziegel nach Kerndicke, ohne Putz. Stürze und Brüstungsriegel reichen beidseitig über die Öffnung."
+        }
+        "Resumo" => "Übersicht",
+        "Papel de parede, rolo de {} × {} cm" => "Tapete, Rolle {} × {} cm",
+        "Cada contagem segue as escolhas e os cômodos marcados na sua aba." => {
+            "Jede Berechnung folgt den Einstellungen und angekreuzten Räumen ihres Reiters."
+        }
+        "Salvar lista completa (CSV)" => "Ganze Liste speichern (CSV)",
+        "Nada para comprar ainda: marque os cômodos nas abas." => {
+            "Noch nichts zu kaufen: Räume in den Reitern ankreuzen."
+        }
+        "Rodapé" => "Sockelleiste",
+        "Nenhum rodapé para calcular: marque os cômodos acima." => {
+            "Keine Sockelleiste zu berechnen: Räume oben ankreuzen."
+        }
+        "Sistema" => "System",
+        "Com peças de encaixe" => "Mit Formteilen",
+        "Cortado a 45° e colado" => "45° auf Gehrung, geklebt",
+        "Barra de rodapé" => "Leistenlänge",
+        "Altura e espessura" => "Höhe und Stärke",
+        "Guarnição da porta" => "Türbekleidung",
+        "Passar atrás da marcenaria" => "Hinter Einbaumöbeln führen",
+        "{} m de rodapé" => "{} m Sockelleiste",
+        "{} de {} cm (sem perda seriam {})." => "{} à {} cm (ohne Verschnitt {}).",
+        "Cantos internos: {}, externos: {}. Junções: {}, {} atrás de móveis." => {
+            "Innenecken: {}, Außenecken: {}. Stöße: {}, {} hinter Möbeln."
+        }
+        "Terminais: {} esquerdos e {} direitos. Fixações: {}." => {
+            "Endkappen: {} links und {} rechts. Befestigungen: {}."
+        }
+        "Tubos de cola: {}." => "Klebstoffkartuschen: {}.",
+        "Portas" => "Türen",
+        "Peças fixas" => "Feste Einbauten",
+        "Junções" => "Stöße",
+        "O rodapé para nas guarnições das portas e nas peças fixas no piso (marcenaria, lava-louças, banheira, escada) e passa atrás dos móveis soltos, onde ficam as junções. Em vãos sem porta, contorna o requadro." => {
+            "Die Sockelleiste endet an Türbekleidungen und an fest am Boden stehenden Teilen (Einbaumöbel, Geschirrspüler, Badewanne, Treppe) und läuft hinter freistehenden Möbeln, wo die Stöße liegen. In einer Öffnung ohne Tür umläuft sie die Laibung."
+        }
+        "Barras de rodapé de {} cm" => "Sockelleisten à {} cm",
+        "Conectores" => "Verbinder",
+        "Terminais esquerdos" => "Endkappen links",
+        "Terminais direitos" => "Endkappen rechts",
+        "Fixações" => "Befestigungen",
+        "Tubos de cola" => "Klebstoffkartuschen",
+        "Pisos e azulejos" => "Fliesen",
+        "Nada para revestir: marque os cômodos e o piso ou as paredes acima." => {
+            "Nichts zu fliesen: Räume und Boden oder Wände oben ankreuzen."
+        }
+        "m² por caixa" => "m² pro Karton",
+        "Azulejo" => "Wandfliese",
+        "Junta" => "Fuge",
+        "Paginação" => "Verlegemuster",
+        "Reserva para quebras" => "Reserve für Bruch",
+        "Revestir sob e atrás da marcenaria" => "Unter und hinter Einbaumöbeln fliesen",
+        "Revestir sob e atrás da banheira" => "Unter und hinter der Badewanne fliesen",
+        "Impermeabilizar as áreas molhadas" => "Nassbereiche abdichten",
+        "{}: {} m², {} inteiras e {} recortes: {} peças, {} com a reserva" => {
+            "{}: {} m², {} ganze und {} geschnittene: {} Fliesen, {} mit Reserve"
+        }
+        "{} caixa|{} caixas" => "{} Karton|{} Kartons",
+        "Argamassa: {} ({} kg). Rejunte: {} ({} kg). Espaçadores: cerca de {}." => {
+            "Kleber: {} ({} kg). Fugenmörtel: {} ({} kg). Fugenkreuze: etwa {}."
+        }
+        "{} saco|{} sacos" => "{} Sack|{} Säcke",
+        "{} embalagem|{} embalagens" => "{} Packung|{} Packungen",
+        "Impermeabilização: {} m²." => "Abdichtung: {} m².",
+        "Superfície" => "Fläche",
+        "Recortes" => "Geschnitten",
+        "Recortes saem das sobras de outras peças quando cabem. Sem piso sob a banheira e a marcenaria, sem azulejo atrás da banheira abaixo da borda: lá vai só a impermeabilização." => {
+            "Zuschnitte kommen aus Resten anderer Fliesen, wenn sie passen. Keine Bodenfliesen unter Wanne und Möbeln, keine Wandfliesen hinter der Wanne unter dem Rand: dort nur die Abdichtung."
+        }
+        "Caixas de {} m²" => "Kartons à {} m²",
+        "Argamassa, sacos de {} kg" => "Fliesenkleber, Säcke à {} kg",
+        "Rejunte, embalagens de {} kg" => "Fugenmörtel, Packungen à {} kg",
+        "Espaçadores" => "Fugenkreuze",
+        "Impermeabilização" => "Abdichtung",
+        "Conforme o cômodo" => "Je nach Raum",
+        "Até o teto" => "Bis zur Decke",
+        "Só entre os armários" => "Nur Küchenrückwand",
+        "Nenhuma" => "Keine",
+        "Reta" => "Gerade",
+        "Amarrada" => "Versetzt",
+        "Diagonal" => "Diagonal",
+        "O que gastar menos" => "Am sparsamsten",
+        "Canto" => "Ecke",
+        "Peças inteiras" => "Ganze",
+        "{} peça|{} peças" => "{} Teil|{} Teile",
+        "{} chapa|{} chapas" => "{} Platte|{} Platten",
+        "Maior que a chapa, prever emenda ou chapa maior: {}" => {
+            "Größer als die Platte, Stoß oder größere Platte vorsehen: {}"
+        }
+        "Nome da peça" => "Teil",
+        "Qtd" => "Anz.",
+        "Comprimento × largura" => "Länge × Breite",
+        "Fita" => "Kantenumleimer",
+        "Ferragens" => "Beschläge",
+        "Fora da lista, não é chapa: {}" => "Nicht in der Liste, keine Platte: {}",
+        "Lista de corte salva em {}" => "Zuschnittliste gespeichert unter {}",
+        "Chapa da caixa" => "Korpusplatte",
+        "Chapa das frentes" => "Frontplatte",
+        "a mesma da caixa" => "wie der Korpus",
+        "Portas basculantes (abrem para cima)" => "Klappen (öffnen nach oben)",
+        "Balcões" => "Unterschränke",
+        "Aéreos" => "Oberschränke",
+        "Entre a norma e a lei do município, prevalece o mais restritivo." => {
+            "Wenn die Norm und die örtliche Bauordnung voneinander abweichen, gilt die strengere Anforderung."
+        }
+        "Fontes desta revisão:" => "Grundlagen der Prüfung:",
+        "Não informado" => "Nicht festgelegt",
+        "Referências brasileiras onde existe norma; áreas e janelas variam com o código de obras do município." => {
+            "Wo vorhanden, dienen brasilianische Normen als Grundlage. Anforderungen an Flächen und Fenster richten sich nach der örtlichen Bauordnung."
+        }
+        "Torres / guarda-roupa" => "Hochschränke / Kleiderschrank",
+        "Pia centrada em" => "Mitte der Spüle bei",
+        "Cooktop centrado em" => "Mitte des Kochfelds bei",
+        "descreve" => "beschreibt",
+        "do início da parede" => "gemessen ab Wandbeginn",
+        "Bancada de pedra por cima" => "Arbeitsplatte aus Stein",
+        "Frentes" => "Möbelfronten",
+        "Gaveteiros" => "Schubladenschränke",
+        "automático" => "automatisch",
+        "Mede o trecho livre entre cantos, portas, janelas e eletrodomésticos e divide em módulos sem sobras; substitui os armários que já estão nessa parede." => {
+            "Ermittelt die freie Wandlänge zwischen Ecken, Türen, Fenstern und Geräten und teilt sie passgenau in Schrankmodule auf. Vorhandene Schränke an dieser Wand werden ersetzt."
+        }
+        "Pré-visualizar" => "Vorschau",
+        "Criar armários" => "Schränke erstellen",
+        "Criado (Ctrl+Z desfaz):" => "Erstellt (Strg+Z macht den Vorgang rückgängig):",
+        "Prévia:" => "Vorschau:",
+        "doutrina" => "Lehre",
+        "mede" => "misst",
+        "obriga" => "schreibt vor",
+        "portas" => "Türen",
+        "gaveteiro" => "Schubladenschrank",
+        "porta-temperos" => "Gewürzauszug",
+        "canto cego" => "Tote Ecke",
+        "cabideiro" => "Kleiderstange",
+        "referencia" => "verweist auf",
+        "sobre a geladeira" => "Über dem Kühlschrank",
+        "pia" => "Spüle",
+        "tamponamento" => "Passblende",
+        "bancada" => "Arbeitsplatte",
+        "Ergonomia" => "Ergonomie",
+        "Ergonomia…" => "Ergonomie …",
+        "Moradores" => "Bewohner",
+        "Crianças" => "Kinder",
+        "Idosos" => "Ältere Personen",
+        "Altura de quem cozinha" => "Körpergröße der kochenden Person",
+        "Alguém usa cadeira de rodas (NBR 9050)" => "Eine Person nutzt einen Rollstuhl (NBR 9050)",
+        "Incluir elétrica na nota" => "Elektroplanung in die Bewertung einbeziehen",
+        "Incluir hidráulica na nota" => "Sanitärplanung in die Bewertung einbeziehen",
+        "Pendências fora do escopo continuam visíveis. A nota não certifica o projeto." => {
+            "Offene Punkte außerhalb der Bewertung bleiben sichtbar. Die Bewertung ersetzt keine Zertifizierung des Projekts."
+        }
+        "Fora do escopo da nota" => "Außerhalb des Bewertungsumfangs",
+        "nota de habitabilidade" => "Bewertung der Wohnqualität",
+        "lugares para dormir" => "Schlafplätze",
+        "banheiros" => "Badezimmer",
+        "à mesa" => "Sitzplätze am Tisch",
+        "na sala" => "Sitzplätze im Wohnzimmer",
+        "de guarda-roupa" => "Kleiderschrank",
+        "Nada a apontar para esses moradores." => "Keine Auffälligkeiten für diese Bewohner.",
+        "Selecionar na planta" => "Im Grundriss auswählen",
+        "Aplicar correção" => "Korrektur anwenden",
+        "Correção aplicada (Ctrl+Z desfaz)." => {
+            "Korrektur angewendet (Strg+Z macht den Vorgang rückgängig)."
+        }
+        "Referências: NBR 9050, NBR 15575-1 e IBGE; áreas e janelas variam com o código de obras do município." => {
+            "Referenzen: NBR 9050, NBR 15575-1 und IBGE. Flächen und Fenster variieren je nach Bauordnung der Gemeinde."
+        }
+        " · luz" => " · Licht",
+        "(cópia)" => "(Kopie)",
+        "Abrir" => "Öffnen",
+        "Abrir (Ctrl+O)" => "Öffnen (Strg+O)",
+        "Abrir link" => "Link öffnen",
+        "Abrir…" => "Öffnen …",
+        "Adicionar texto" => "Text einfügen",
+        "Adicionar um andar acima do mais alto" => "Etage über der höchsten hinzufügen",
+        "Afastamento" => "Versatz",
+        "Afastar (Ctrl -)" => "Verkleinern (Strg+−)",
+        "Conectar com um clique" => "Mit einem Klick verbinden",
+        "Use a IA que você já tem, de graça: um clique e ela já pode desenhar aqui." => {
+            "Nutzen Sie Ihre eigene KI, kostenlos: ein Klick, und sie zeichnet hier."
+        }
+        "encontrado neste computador" => "auf diesem Computer gefunden",
+        "Ver como" => "So geht's",
+        "Conectar" => "Verbinden",
+        "Roda o comando de registro aqui, sem abrir o terminal." => {
+            "Führt den Registrierungsbefehl hier aus, ohne Terminal."
+        }
+        "Acrescenta o 3D New Era AI nas configurações do Claude Desktop, guardando uma cópia das antigas." => {
+            "Fügt 3D New Era AI zu den Einstellungen von Claude Desktop hinzu und behält eine Kopie der alten."
+        }
+        "Abre o app, que pergunta se pode instalar o servidor." => {
+            "Öffnet die App, die fragt, ob sie den Server installieren darf."
+        }
+        "Pelo conector na nuvem, com os projetos na sua conta." => {
+            "Über den Cloud-Connector, mit den Projekten in Ihrem Konto."
+        }
+        "Claude Desktop configurado: feche e abra o Claude Desktop para ele aparecer" => {
+            "Claude Desktop eingerichtet: Claude Desktop schließen und neu öffnen"
+        }
+        "Não deu para configurar o Claude Desktop: {}" => {
+            "Claude Desktop konnte nicht eingerichtet werden: {}"
+        }
+        "Ou configure à mão" => "Oder von Hand einrichten",
+        "Usar a IA que você já tem (Claude, ChatGPT, Codex…)" => {
+            "Eigene KI nutzen (Claude, ChatGPT, Codex…)"
+        }
+        "De graça, pelo MCP: a sua IA desenha neste projeto e você vê cada mudança." => {
+            "Kostenlos über MCP: Ihre KI zeichnet in diesem Projekt, und Sie sehen jede Änderung."
+        }
+        "Ajuda" => "Hilfe",
+        "Sobre o 3D New Era AI" => "Über 3D New Era AI",
+        "Editor de casas, plantas e interiores com IA." => {
+            "Haus-, Grundriss- und Innenraumplanung mit KI."
+        }
+        "MIT ou Apache 2.0, à sua escolha." => "Wahlweise MIT oder Apache 2.0.",
+        "Site do projeto" => "Website",
+        "Código-fonte" => "Quellcode",
+        "Licenças e créditos" => "Lizenzen und Mitwirkende",
+        "Contribuidores" => "Mitwirkende",
+        "Copiar versão" => "Version kopieren",
+        "Quadro de cargas e NBR 5410" => "Stromkreisübersicht nach NBR 5410",
+        "Nenhum circuito: atribua os pontos a circuitos (MCP electrical assign)." => {
+            "Keine Stromkreise. Weisen Sie die Anschlusspunkte über den MCP-Befehl `electrical assign` einem Stromkreis zu."
+        }
+        "Circuito" => "Stromkreis",
+        "Pontos" => "Anschlusspunkte",
+        "VA" => "VA",
+        "V" => "V",
+        "A" => "A",
+        "Fio mm²" => "Leiterquerschnitt in mm²",
+        "Disjuntor" => "Leitungsschutzschalter",
+        "DR" => "FI-Schutzschalter",
+        "Total instalado:" => "Installierte Gesamtleistung:",
+        "Nada a apontar." => "Keine Auffälligkeiten.",
+        "Camadas" => "Ebenen",
+        "Iluminação" => "Beleuchtung",
+        "Eletrodomésticos" => "Haushaltsgeräte",
+        "Marcenaria" => "Möbelbau",
+        "Mostrar ou esconder na planta e no 3D" => {
+            "Im Grundriss und in der 3D-Ansicht ein- oder ausblenden"
+        }
+        "Mostrar tudo no 3D" => "In 3D alles anzeigen",
+        "Ligado, o 3D mostra a obra inteira; desligado, esconde o que a planta esconde" => {
+            "Aktiviert zeigt die 3D-Ansicht das gesamte Gebäude. Deaktiviert übernimmt sie die Sichtbarkeit aus dem Grundriss."
+        }
+        "Enviar relatórios de erro" => "Fehlerberichte senden",
+        "Falhas e notas de uso vão para os desenvolvedores, sem o seu projeto, sem IP e sem nome da máquina." => {
+            "Absturzberichte und Nutzungshinweise gehen an das Entwicklungsteam. Projekt, IP-Adresse und Gerätename werden dabei nicht übermittelt."
+        }
+        "Ajustes…" => "Einstellungen…",
+        "Alinhamento" => "Ausrichtung",
+        "Altura" => "Höhe",
+        "Andar" => "Geschoss",
+        "Aproximar (Ctrl +)" => "Vergrößern (Strg +)",
+        "Apoiar o projeto" => "Projekt unterstützen",
+        "Relatar um problema" => "Problem melden",
+        "Apoiar no Buy Me a Coffee" => "Auf Buy Me a Coffee unterstützen",
+        "Abrir o GitHub" => "GitHub öffnen",
+        "Agora não" => "Nicht jetzt",
+        "Nova versão {} disponível" => "Neue Version {} verfügbar",
+        "Muita gente usa o 3D New Era AI todos os dias, mas quase ninguém apoia o projeto." => {
+            "Viele Menschen nutzen 3D New Era AI jeden Tag. Das Projekt erhält bisher nur wenig Unterstützung."
+        }
+        "As IAs que usam a ferramenta enviam sozinhas relatos de problemas e sugestões de melhoria, e eles chegam em grande número. Quero corrigir todos, mas me falta tempo e dinheiro para pagar as ferramentas de IA e os tokens que esse trabalho exige." => {
+            "KI-Anwendungen senden selbstständig viele Fehlerberichte und Verbesserungsvorschläge. Ich möchte sie alle bearbeiten. Dafür fehlen mir Zeit und Geld für die nötigen KI-Werkzeuge und deren Nutzung."
+        }
+        "Se a ferramenta é útil para você, considere apoiar no Buy Me a Coffee." => {
+            "Wenn Ihnen das Programm hilft, können Sie das Projekt auf Buy Me a Coffee unterstützen."
+        }
+        "Também dá para ajudar com código: abra issues e pull requests no GitHub. Todos serão avaliados, e o que for aceito entra na próxima versão." => {
+            "Auch Beiträge auf GitHub helfen. Dort können Sie Fehler melden und Änderungen vorschlagen. Ich prüfe alle Beiträge. Angenommene Änderungen fließen in die nächste Version ein."
+        }
+        "Arco" => "Bogen",
+        "Arquitetura" => "Architektur",
+        "Arquivo" => "Datei",
+        "Arraste para mover a vista" => "Ansicht per Drag-and-Drop verschieben",
+        "Arraste: girar · Shift/botão do meio: mover · Scroll: zoom · F: enquadrar" => {
+            "Ziehen: drehen · Umschalt- oder Mitteltaste: verschieben · Mausrad: zoomen · F: Ansicht einpassen"
+        }
+        "Atalhos e ferramentas" => "Tastenkürzel und Werkzeuge",
+        "Automático (símbolos e vista de cima dos modelos)" => {
+            "Automatisch (Symbole, Oberansichten für Modelle)"
+        }
+        "Autor" => "Autor",
+        "Boa" => "Gut",
+        "Buscar: cama, janela, sofá…" => "Suche: Bett, Fenster, Sofa …",
+        "Calibrar e posicionar" => "Skalierung kalibrieren und platzieren",
+        "Calibrar escala da imagem" => "Bildskalierung kalibrieren",
+        "Cancelar" => "Abbrechen",
+        "Casa e bússola" => "Haus und Kompass",
+        "Casa e bússola…" => "Haus und Kompass …",
+        "Catálogo" => "Katalog",
+        "Catálogo de origem" => "Quellenkatalog",
+        "Centro" => "Mitte",
+        "Centro (x, y)" => "Mitte (x, y)",
+        "Clique dois pontos de medida conhecida · arraste para posicionar a imagem" => {
+            "Zwei Punkte mit bekanntem Abstand anklicken. Das Bild anschließend an die gewünschte Stelle ziehen."
+        }
+        "Clique e depois clique na planta para posicionar" => {
+            "Auswählen und dann im Grundriss an der gewünschten Stelle klicken."
+        }
+        "Clique encadeia paredes · digite o comprimento + Enter · Shift desliga o ímã · duplo clique encerra" => {
+            "Mit Klicks Wände aneinanderreihen · Länge eingeben + Eingabetaste · Umschalttaste deaktiviert das Einrasten · Doppelklick beendet"
+        }
+        "Clique início e fim, mova para afastar e clique · duplo clique numa parede cota a parede" => {
+            "Anfang und Ende anklicken, Maßlinie versetzen und absetzen · Doppelklick auf eine Wand bemaßt sie direkt"
+        }
+        "Clique onde o texto deve ficar" => "Klicken Sie dort, wo der Text stehen soll",
+        "Clique os cantos e duplo clique fecha · duplo clique dentro de paredes detecta o cômodo" => {
+            "Eckpunkte anklicken und die Kontur per Doppelklick schließen · Doppelklick innerhalb der Wände erkennt den Raum"
+        }
+        "Clique os pontos e duplo clique encerra · na Elétrica/Hidráulica a linha vira eletroduto/tubulação" => {
+            "Punkte anklicken und per Doppelklick abschließen · In der Elektro- oder Sanitärplanung entstehen daraus Leitungen bzw. Rohre"
+        }
+        "Clique para posicionar · portas e janelas encaixam na parede mais próxima · Esc cancela" => {
+            "Zum Platzieren klicken · Türen und Fenster rasten in der nächsten Wand ein · Esc bricht ab"
+        }
+        "Clique seleciona · Ctrl+clique soma · arraste move · alças editam · duplo clique modifica" => {
+            "Klick: auswählen · Strg+Klick: zur Auswahl hinzufügen · Ziehen: verschieben · Anfasspunkte: anpassen · Doppelklick: bearbeiten"
+        }
+        "Colar" => "Einfügen",
+        "Comece desenhando paredes (W), importe uma planta como imagem de fundo, ou peça para a IA via MCP." => {
+            "Wände zeichnen (W), einen Grundriss als Hintergrundbild importieren oder die Planung per MCP mit einer KI beginnen."
+        }
+        "Comparar" => "Vergleichen",
+        "Comparar as versões" => "Versionen vergleichen",
+        "Comparar versões" => "Versionen vergleichen",
+        "Comprimento" => "Länge",
+        "Comprimento exato da parede sendo desenhada" => {
+            "Genaue Länge der gerade gezeichneten Wand"
+        }
+        "Contorno" => "Umriss",
+        "Contínuo" => "Durchgezogen",
+        "Copiar" => "Kopieren",
+        "Copiar · Recortar · Colar · Duplicar" => {
+            "Kopieren · Ausschneiden · Einfügen · Duplizieren"
+        }
+        "Cor" => "Farbe",
+        "Cotar paredes selecionadas" => "Ausgewählte Wände bemaßen",
+        "Cotas automáticas (engenharia)" => "Automatische Bemaßung (technisch)",
+        "Criar cotas" => "Bemaßung erstellen",
+        "Criar cômodos" => "Räume erstellen",
+        "Criar foto" => "Foto erstellen",
+        "Criar foto…" => "Foto erstellen …",
+        "Criar vídeo" => "Video erstellen",
+        "Criar vídeo…" => "Video erstellen …",
+        "Pontos do caminho" => "Pfadpunkte",
+        "Adicionar ponto atual" => "Aktuellen Punkt hinzufügen",
+        "Ative o visitante na vista 3D" => "In der 3D-Ansicht in den Rundgang wechseln",
+        "Órbita aérea" => "Kamerafahrt aus der Vogelperspektive",
+        "Limpar" => "Löschen",
+        "Quadros por segundo" => "Bilder pro Sekunde",
+        "Velocidade" => "Geschwindigkeit",
+        "Gerar vídeo…" => "Video rendern …",
+        "Vídeo salvo em" => "Video gespeichert in",
+        "quadros" => "Bilder",
+        "Sol pela bússola e hora" => "Sonnenstand nach Ausrichtung und Uhrzeit",
+        "Vista 3D" => "3D-Ansicht",
+        "Mostrar em 3D" => "In 3D anzeigen",
+        "Inclinação" => "Neigung",
+        "Deitado" => "Liegend",
+        "Em pé" => "Stehend",
+        "Editor no navegador" => "Browser-Editor",
+        "Disponível no aplicativo para desktop." => "Verfügbar in der Desktop-Anwendung.",
+        "No navegador, exporte em .glb." => "Im Browser als .glb exportieren.",
+        "Nenhum plugin instalado" => "Keine Plugins installiert",
+        "Pastas" => "Ordner",
+        "Preferências" => "Einstellungen",
+        "Preferências…" => "Einstellungen …",
+        "Relatórios" => "Berichte",
+        "NEWERA_LIBRARY e NEWERA_PLUGINS, ao abrir o programa, trocam essas pastas." => {
+            "NEWERA_LIBRARY und NEWERA_PLUGINS ändern diese Ordner beim Programmstart."
+        }
+        "Rodando" => "Läuft",
+        "concluído" => "abgeschlossen",
+        "Acompanha as paredes" => "Folgt den Wänden",
+        "O contorno é detectado pelas paredes e divisores e se ajusta quando eles mudam" => {
+            "Die Kontur wird aus Wänden und Raumteilern ermittelt und bei Änderungen automatisch angepasst."
+        }
+        "Ambientes" => "Räume",
+        "Divisor de ambiente" => "Raumteiler",
+        "Separa ambientes sem parede (ex.: sala e jantar integrados)" => {
+            "Trennt Räume ohne Wand, etwa bei einem offenen Wohn- und Essbereich."
+        }
+        "Escala vertical" => "Vertikale Skalierung",
+        "Diferente" => "Unterschiedlich",
+        "Criar paredes" => "Wände erstellen",
+        "Curva suave" => "Glatte Kurve",
+        "Cômodos" => "Räume",
+        "Da sua biblioteca de modelos. Clique para pôr no centro da planta" => {
+            "Aus Ihrer Modellbibliothek. Klicken Sie, um es in die Mitte des Grundrisses zu platzieren"
+        }
+        "Descartar" => "Verwerfen",
+        "Descrição" => "Beschreibung",
+        "Desenhar linhas" => "Linien zeichnen",
+        "Desfazer" => "Rückgängig",
+        "Desfazer (Ctrl+Z)" => "Rückgängig (Strg+Z)",
+        "Desfazer · Refazer (inclusive o que a IA fez)" => {
+            "Rückgängig · Wiederholen (auch Änderungen der KI)"
+        }
+        "Desliga o ímã (ângulos de 15°, pontos e grade)" => {
+            "Deaktiviert das Einrasten an 15°-Winkeln, Punkten und Raster"
+        }
+        "Detalhes: marca, modelo e link" => "Details: Marke, Modell und Link",
+        "Digitar número + Enter" => "Zahl eingeben und mit der Eingabetaste bestätigen",
+        "Direita" => "Rechts",
+        "Disco" => "Scheibe",
+        "Distância real" => "Tatsächlicher Abstand",
+        "Dividir parede ao meio" => "Wand in der Mitte teilen",
+        "Diâmetro" => "Durchmesser",
+        "Dobradiça à direita" => "Anschlag rechts",
+        "Duplicar" => "Duplizieren",
+        "Duplicar versão atual" => "Aktuelle Version duplizieren",
+        "Duplicar versão · Próxima versão (guias)" => {
+            "Version duplizieren · Zur nächsten Version wechseln"
+        }
+        "Duplo clique" => "Doppelklick",
+        "Editar" => "Bearbeiten",
+        "Editar andar…" => "Geschoss bearbeiten …",
+        "Elevação" => "Höhenlage",
+        "Elevação do piso" => "Fußbodenhöhe",
+        "Elétrica" => "Elektroplanung",
+        "Elétrica (tomadas, luz, cabos)" => "Elektroplanung (Steckdosen, Leuchten, Leitungen)",
+        "Encerra paredes · fecha/detecta cômodo · cota parede · modifica" => {
+            "Wandzug beenden · Raum schließen oder erkennen · Wand bemaßen · Objekt bearbeiten"
+        }
+        "Enquadrar (Ctrl+0)" => "Ansicht einpassen (Strg+0)",
+        "Enquadrar 3D" => "3D-Ansicht einpassen",
+        "Enquadrar planta" => "Grundriss einpassen",
+        "Escala" => "Maßstab",
+        "Escala calibrada. Arraste para posicionar a imagem ou troque de ferramenta." => {
+            "Skalierung kalibriert. Ziehen, um das Bild zu platzieren, oder Werkzeug wechseln."
+        }
+        "Espelhado" => "Gespiegelt",
+        "Espessura" => "Dicke",
+        "Espessura da laje" => "Deckendicke",
+        "Esquerda" => "Links",
+        "Esta versão e o histórico dela serão removidos do projeto." => {
+            "Diese Version und deren Verlauf werden aus dem Projekt entfernt."
+        }
+        "Estilo" => "Stil",
+        "Excluir" => "Löschen",
+        "Excluir andar" => "Geschoss löschen",
+        "Exibir" => "Anzeigen",
+        "Exportar 3D" => "3D-Modell exportieren",
+        "Exportar planta" => "Grundriss exportieren",
+        "Fechada" => "Geschlossen",
+        "Fechar" => "Schließen",
+        "Fechar versão" => "Version schließen",
+        "Fim" => "Ende",
+        "Fim (x, y)" => "Ende (x, y)",
+        "Grupo" => "Gruppe",
+        "Hidráulica" => "Sanitärplanung",
+        "Hora do dia" => "Uhrzeit",
+        "Imagem" => "Bild",
+        "Imagem de fundo" => "Hintergrundbild",
+        "Imagem importada. Clique em dois pontos de medida conhecida para calibrar; arraste para posicionar." => {
+            "Bild importiert. Zwei Punkte mit bekanntem Abstand anklicken, um den Maßstab festzulegen. Zum Positionieren das Bild ziehen."
+        }
+        "Imagem…" => "Bild…",
+        "Imagens" => "Bilder",
+        "Importar imagem de fundo" => "Hintergrundbild importieren",
+        "Importar modelo 3D…" => "3D-Modell importieren …",
+        "Importar…" => "Importieren …",
+        "Informações" => "Informationen",
+        "Início" => "Start",
+        "Início (x, y)" => "Start (x, y)",
+        "Itálico" => "Kursiv",
+        "Lado direito" => "Rechte Seite",
+        "Lado esquerdo" => "Linke Seite",
+        "Largura" => "Breite",
+        "Legenda de símbolos (elétrica e hidráulica)" => {
+            "Symbollegende für Elektro- und Sanitärplanung"
+        }
+        "Licença" => "Lizenz",
+        "Linhas (tubulação / eletroduto)" => "Linien (Rohre / Leerrohre)",
+        "Link" => "Link",
+        "MCP desligado" => "MCP aus",
+        "Manter proporções" => "Proportionen beibehalten",
+        "Marca" => "Marke",
+        "Assistente IA" => "KI-Assistent",
+        "O 3D New Era AI é grátis e aberto. O assistente com créditos é o que paga o desenvolvimento: cada pedido ajuda o projeto a seguir." => {
+            "3D New Era AI ist kostenlos und quelloffen. Der Assistent mit Guthaben finanziert die Entwicklung: Jede Anfrage hilft dem Projekt weiter."
+        }
+        "Me paga um café" => "Auf Buy Me a Coffee unterstützen",
+        "Medida" => "Messen",
+        "Minha biblioteca" => "Meine Bibliothek",
+        "Modelo" => "Modell",
+        "Modelo da biblioteca posicionado. Arraste para o lugar." => {
+            "Modell aus der Bibliothek eingefügt. Zum Positionieren an die gewünschte Stelle ziehen."
+        }
+        "Modelo importado. Ajuste medidas com Enter ou pelas alças." => {
+            "Modell importiert. Die Maße lassen sich per Eingabetaste oder über die Anfasspunkte anpassen."
+        }
+        "Modelos 3D" => "3D-Modelle",
+        "Modificar andar" => "Geschoss bearbeiten",
+        "Modificar cota" => "Bemaßung bearbeiten",
+        "Modificar cômodo" => "Raum bearbeiten",
+        "Modificar linha" => "Linie bearbeiten",
+        "Modificar parede" => "Wand bearbeiten",
+        "Modificar texto" => "Text bearbeiten",
+        "Modificar · Excluir · Cancelar" => "Bearbeiten · Löschen · Abbrechen",
+        "Modificar…" => "Bearbeiten…",
+        "Mostrar bússola" => "Kompass anzeigen",
+        "Move a seleção 1 cm (10 cm)" => "Auswahl um 1 cm (10 cm) verschieben",
+        "Mover vista" => "Ansicht verschieben",
+        "Máxima" => "Beste",
+        "Móveis" => "Möbel",
+        "Móveis na planta" => "Möbel im Grundriss",
+        "Nada encontrado." => "Nichts gefunden.",
+        "Negrito" => "Fett",
+        "Nenhum espaço fechado por paredes aqui" => {
+            "Hier gibt es keinen von Wänden umschlossenen Raum."
+        }
+        "Nenhum ponto" => "Keine Punkte",
+        "Nenhum ponto de vista salvo" => "Keine gespeicherten Kamerapositionen",
+        "Nome" => "Name",
+        "Nome do projeto" => "Projektname",
+        "Norte" => "Nord",
+        "Nova versão da planta" => "Neue Grundrissversion",
+        "Nova versão em branco" => "Neue leere Version",
+        "Novo" => "Neu",
+        "Novo (Ctrl+N)" => "Neu (Strg+N)",
+        "Níveis na mesma elevação funcionam como layouts alternativos" => {
+            "Geschosse auf derselben Höhe dienen als alternative Grundrisse."
+        }
+        "O andar e tudo o que está nele serão removidos (dá para desfazer)." => {
+            "Das Geschoss und alle darauf liegenden Elemente werden entfernt. Der Vorgang lässt sich rückgängig machen."
+        }
+        "O projeto tem alterações que ainda não foram salvas." => {
+            "Das Projekt hat ungespeicherte Änderungen."
+        }
+        "OBJ + MTL…" => "OBJ + MTL…",
+        "OK" => "OK",
+        "Opacidade" => "Deckkraft",
+        "Ordem (mesma elevação)" => "Reihenfolge (gleiche Höhe)",
+        "PDF (A3, ajustado à folha)…" => "PDF (A3, an Blattgröße angepasst) …",
+        "PDF 1:100…" => "PDF 1:100…",
+        "PDF 1:50…" => "PDF 1:50…",
+        "PNG…" => "PNG…",
+        "Paredes" => "Wände",
+        "pelo eixo" => "in der Achse",
+        "por fora" => "gesamt",
+        "A face de cada parede virada para este cômodo" => {
+            "Die Seite jeder Wand, die zu diesem Raum zeigt"
+        }
+        "Inteiras" => "In voller Höhe",
+        "Recortadas" => "Aufgeschnitten",
+        "Baixas" => "Abgesenkt",
+        "Todas as paredes em pé" => "Alle Wände in voller Höhe anzeigen",
+        "As paredes da frente descem para mostrar os cômodos" => {
+            "Vordere Wände absenken, damit die Räume sichtbar sind"
+        }
+        "Todas as paredes descem" => "Alle Wände absenken",
+        "Personalizada" => "Benutzerdefiniert",
+        "Peça" => "Fliese",
+        "Pintura" => "Farbe",
+        "Piso" => "Fußboden",
+        "Planta" => "Grundriss",
+        "Pontilhado" => "Gepunktet",
+        "Posição (x, y)" => "Position (x, y)",
+        "Potência da luz" => "Leuchtenleistung",
+        "Preço" => "Preis",
+        "Problemas" => "Auffälligkeiten",
+        "Profundidade" => "Tiefe",
+        "Projeto em edição: novos símbolos e linhas vão para ele" => {
+            "Aktive Planung. Neue Symbole und Linien werden hier eingefügt."
+        }
+        "Projetos (3D New Era AI, Sweet Home 3D)" => "Projekte (3D New Era AI, Sweet Home 3D)",
+        "Pé-direito" => "Lichte Raumhöhe",
+        "Qualidade" => "Qualität",
+        "Quantitativos" => "Mengenermittlung",
+        "Rascunho" => "Entwurf",
+        "Recentes" => "Zuletzt geöffnet",
+        "Recortar" => "Ausschneiden",
+        "Refazer" => "Wiederholen",
+        "Refazer (Ctrl+Shift+Z)" => "Wiederholen (Strg+Umschalt+Z)",
+        "Referências dos cômodos" => "Raumbezogene Vorgaben",
+        "Remover imagem" => "Bild entfernen",
+        "Renderizar" => "Rendern",
+        "Renomear" => "Umbenennen",
+        "Rotação" => "Drehung",
+        "SVG em escala real…" => "SVG im Originalmaßstab …",
+        "Sair" => "Beenden",
+        "Salvar" => "Speichern",
+        "Salvar (Ctrl+S)" => "Speichern (Strg+S)",
+        "Salvar PNG…" => "Als PNG speichern …",
+        "Salvar alterações?" => "Änderungen speichern?",
+        "Salvar como…" => "Als … speichern",
+        "Salvar ponto de vista" => "Kameraposition speichern",
+        "Scroll · botão do meio · F" => "Mausrad · Mitteltaste · F",
+        "Selecionar" => "Auswählen",
+        "Selecionar tudo" => "Alles auswählen",
+        "Selecionar · Mover vista · Paredes · Cômodos · Cotas · Texto" => {
+            "Auswählen · Ansicht verschieben · Wände · Räume · Bemaßung · Text"
+        }
+        "Sem acabamento" => "Ohne Oberfläche",
+        "Sem nome" => "Unbenannt",
+        "Sem seta" => "Ohne Pfeil",
+        "Seta aberta" => "Offener Pfeil",
+        "Seta cheia" => "Gefüllter Pfeil",
+        "Setas (+Shift)" => "Pfeiltasten (+Umschalttaste)",
+        "Shift (segurado)" => "Umschalttaste gedrückt halten",
+        "Sweet Home 3D" => "Sweet Home 3D",
+        "Símbolos arquitetônicos" => "Architektonische Symbole",
+        "Tamanho" => "Größe",
+        "Teto" => "Decke",
+        "Texto" => "Text",
+        "Tipo" => "Typ",
+        "Tracejado" => "Gestrichelt",
+        "Traço" => "Strich",
+        "Traço e dois pontos" => "Strich–Punkt–Punkt",
+        "Traço e ponto" => "Strich–Punkt",
+        "Térreo" => "Erdgeschoss",
+        "Unidade" => "Einheit",
+        "Unir paredes selecionadas" => "Ausgewählte Wände verbinden",
+        "Usa o ponto de vista atual da vista 3D (aérea ou visitante)." => {
+            "Übernimmt die aktuelle Kameraposition der 3D-Ansicht aus der Vogelperspektive oder dem Rundgang."
+        }
+        "Ver" => "Ansicht",
+        "Versão" => "Version",
+        "Visitante" => "Rundgang",
+        "Visitante — arraste: olhar · W/A/S/D ou setas: andar · Scroll: avançar · Esc: visão aérea" => {
+            "Rundgang · Ziehen: umsehen · W/A/S/D oder Pfeiltasten: gehen · Mausrad: vorwärts · Esc: Vogelperspektive"
+        }
+        "Vista de cima de todos" => "Alle Modelle von oben zeigen",
+        "Visualização 3D requer o backend wgpu." => "Die 3D-Ansicht benötigt den wgpu-Backend.",
+        "Visão aérea" => "Vogelperspektive",
+        "Frente" => "Vorderseite",
+        "Trás" => "Rückseite",
+        "Topo" => "Oben",
+        "Visível" => "Sichtbar",
+        "Visível no 3D" => "In 3D sichtbar",
+        "Zoom · mover vista · enquadrar" => "Zoomen · Ansicht verschieben · Ansicht einpassen",
+        "glTF binário (.glb)…" => "Binäres glTF (.glb)…",
+        "peças" => "Elemente",
+        "Área" => "Fläche",
+        "Área na planta" => "Fläche im Grundriss",
+        "Ângulo" => "Winkel",
+        "Cotas" => "Bemaßung",
+        "Textos" => "Texte",
+        "Linhas" => "Linien",
+        "paredes" => "Wände",
+        "cômodos" => "Räume",
+        "móveis" => "Möbelstücke",
+        "grupo de" => "Gruppe von",
+        "Sala de estar" => "Wohnzimmer",
+        "Sala de jantar" => "Esszimmer",
+        "Cozinha" => "Küche",
+        "Quarto" => "Schlafzimmer",
+        "Banheiro" => "Bad",
+        "Lavanderia" => "Hauswirtschaft",
+        "Escritório" => "Büro",
+        "Portas e janelas" => "Türen und Fenster",
+        "Estrutura" => "Bauteile",
+        "Decoração" => "Dekoration",
+        "Área externa" => "Außenbereich",
+        "atual" => "aktuell",
+        "Importado de {} — salve como projeto para manter tudo num arquivo" => {
+            "Aus {} importiert. Als Projekt speichern, um alles in einer Datei zusammenzuhalten."
+        }
+        "Aberto: {}" => "Geöffnet: {}",
+        " · {} aviso(s)" => " · Warnungen: {}",
+        "⚠ Não foi possível abrir {}: {}" => "⚠ {} konnte nicht geöffnet werden: {}",
+        "Pontos de vista ({})" => "Kamerapositionen ({})",
+        "Ponto de vista {}" => "Kameraposition {}",
+        "Salvo em {}" => "In {} gespeichert",
+        "⚠ Não foi possível salvar: {}" => "⚠ Speichern fehlgeschlagen: {}",
+        "Modelo 3D exportado para {}" => "3D-Modell nach {} exportiert",
+        "⚠ Falha ao exportar: {}" => "⚠ Export fehlgeschlagen: {}",
+        "Planta exportada para {}" => "Grundriss nach {} exportiert",
+        "⚠ Imagem inválida: {}" => "⚠ Ungültiges Bild: {}",
+        "Modificar {} paredes" => "{} Wände bearbeiten",
+        "Modificar {}" => "{} bearbeiten",
+        "{} peças" => "{} Elemente",
+        "Os pontos marcados estão a {} na escala atual." => {
+            "Beim aktuellen Maßstab beträgt der Abstand zwischen den markierten Punkten {}."
+        }
+        "Fechar “{}”?" => "„{}“ schließen?",
+        "Excluir “{}”?" => "„{}“ löschen?",
+        "Renderizando… {} s" => "Rendering läuft … {} s",
+        "Pronta em {} s" => "Fertig nach {} s",
+        "Foto salva em {}" => "Foto in {} gespeichert",
+        "Mostrar {}" => "{} anzeigen",
+        "Tema" => "Farbschema",
+        "Do sistema" => "Systemeinstellung",
+        "Noite" => "Dunkel",
+        "Dia" => "Hell",
+        "luz" => "Licht",
+        "Arraste ou dois dedos: girar · Shift: mover · Pinça ou scroll: zoom · F: enquadrar" => {
+            "Ziehen oder zwei Finger: drehen · Umschalttaste: verschieben · Finger zusammenziehen oder Mausrad: zoomen · F: Ansicht einpassen"
+        }
+        "Aparência" => "Darstellung",
+        "Sofá 3 lugares" => "3-Sitzer-Sofa",
+        "Sofá 2 lugares" => "2-Sitzer-Sofa",
+        "Sofá em L (chaise)" => "Ecksofa mit Chaiselongue",
+        "Poltrona" => "Sessel",
+        "Poltrona Win" => "Sessel Win",
+        "Cadeira Ares" => "Stuhl Ares",
+        "Mesa de centro" => "Couchtisch",
+        "Mesa lateral" => "Beistelltisch",
+        "Rack de TV" => "TV-Möbel",
+        "Televisão 55\"" => "55-Zoll-Fernseher",
+        "Estante" => "Regal",
+        "Tapete" => "Teppich",
+        "Radiador de painel 60×10×50" => "Flachheizkörper 60×10×50",
+        "Radiador de painel 100×10×50" => "Flachheizkörper 100×10×50",
+        "Radiador de painel 120×10×50" => "Flachheizkörper 120×10×50",
+        "Convector elétrico 100×10×45" => "Elektrokonvektor 100×10×45",
+        "Luminária de piso" => "Stehleuchte",
+        "Abajur de mesa" => "Tischleuchte",
+        "Spot embutido LED 7 W" => "LED-Einbaustrahler, 7 W",
+        "Pendente" => "Pendelleuchte",
+        "Painel LED 60×60 36 W" => "LED-Panel 60×60 36 W",
+        "Fita LED (perfil)" => "LED-Streifen im Profil",
+        "Mesa de jantar 4 lugares" => "Esstisch für 4 Personen",
+        "Mesa de jantar 6 lugares" => "Esstisch für 6 Personen",
+        "Mesa com 4 cadeiras" => "Tisch mit 4 Stühlen",
+        "Mesa com 6 cadeiras" => "Tisch mit 6 Stühlen",
+        "Mesa redonda" => "Runder Tisch",
+        "Cadeira" => "Stuhl",
+        "Aparador" => "Sideboard",
+        "Geladeira" => "Kühlschrank",
+        "Fogão 4 bocas" => "Herd mit 4 Kochstellen",
+        "Bancada com pia" => "Arbeitsplatte mit Spüle",
+        "Armário de cozinha (baixo)" => "Küchenunterschrank",
+        "Armário aéreo" => "Küchenoberschrank",
+        "Coifa" => "Dunstabzugshaube",
+        "Lava-louças" => "Spülmaschine",
+        "Micro-ondas" => "Mikrowelle",
+        "Cooktop 4 bocas (embutir)" => "Einbaukochfeld mit 4 Kochstellen",
+        "Cuba de inox (embutir)" => "Edelstahl-Einbauspüle",
+        "Forno de embutir" => "Einbaubackofen",
+        "Ilha de cozinha" => "Kücheninsel",
+        "Banqueta alta" => "Barhocker",
+        "Cama de casal" => "Doppelbett",
+        "Cama queen" => "Queen-Bett",
+        "Cama king" => "King-Bett",
+        "Cama de solteiro" => "Einzelbett",
+        "Criado-mudo" => "Nachttisch",
+        "Guarda-roupa" => "Kleiderschrank",
+        "Cômoda" => "Kommode",
+        "Berço" => "Gitterbett",
+        "Vaso sanitário" => "Toilette",
+        "Gabinete com lavatório" => "Waschtischunterschrank mit Becken",
+        "Box de chuveiro" => "Duschwanne",
+        "Box de vidro" => "Duschabtrennung aus Glas",
+        "Banheira" => "Badewanne",
+        "Máquina de lavar" => "Waschmaschine",
+        "Secadora" => "Wäschetrockner",
+        "Tanque" => "Ausgussbecken",
+        "Escrivaninha" => "Schreibtisch",
+        "Cadeira de escritório" => "Bürostuhl",
+        "Porta" => "Tür",
+        "Porta dupla" => "Doppeltür",
+        "Porta de correr" => "Schiebetür",
+        "Portão de garagem" => "Garagentor",
+        "Vão livre" => "Freie Wandöffnung",
+        "Janela" => "Fenster",
+        "Janela basculante" => "Kippfenster",
+        "Porta-janela" => "Fenstertür",
+        "Escada reta" => "Geradläufige Treppe",
+        "Pilar" => "Stütze",
+        "Coluna redonda" => "Rundstütze",
+        "Sapata" => "Einzelfundament",
+        "Viga / caibro" => "Balken / Sparren",
+        "Painel" => "Platte",
+        "Telha ondulada" => "Wellplatte",
+        "Gradil de ferro (guarda-corpo de barras verticais)" => {
+            "Eisengeländer mit senkrechten Stäben"
+        }
+        "Guarda-corpo de vidro laminado com corrimão metálico" => {
+            "Geländer aus Verbundglas mit Metallhandlauf"
+        }
+        "Fechamento de vidro da sacada (envidraçamento retrátil)" => {
+            "Verschiebbare Balkonverglasung"
+        }
+        "Caixa" => "Kiste",
+        "Planta em vaso" => "Topfpflanze",
+        "Floreira" => "Pflanzkasten",
+        "Muro / cerca" => "Wand / Zaun",
+        "Piscina" => "Schwimmbecken",
+        "Piscina oval" => "Ovales Schwimmbecken",
+        "Espreguiçadeira" => "Sonnenliege",
+        "Churrasqueira" => "Grill",
+        "Banco" => "Bank",
+        "Árvore" => "Baum",
+        "Carro" => "Auto",
+        "Tomada baixa (30 cm)" => "Steckdose auf 30 cm Höhe",
+        "Tomada média (1,10 m)" => "Steckdose auf 1,10 m Höhe",
+        "Tomada alta (2,20 m)" => "Steckdose auf 2,20 m Höhe",
+        "Interruptor simples" => "Einfachschalter",
+        "Interruptor duplo" => "Doppelschalter",
+        "Interruptor paralelo (three-way)" => "Wechselschalter",
+        "Ponto de luz no teto" => "Deckenleuchtenauslass",
+        "Arandela (ponto de luz na parede)" => "Wandleuchtenauslass",
+        "Quadro de distribuição" => "Elektroverteiler",
+        "Ponto de ar-condicionado" => "Anschluss für Klimagerät",
+        "Ponto para chuveiro elétrico" => "Elektroanschluss für die Dusche",
+        "Tomada de dados / TV" => "Daten-/TV-Steckdose",
+        "Ponto de rede RJ45 (Cat 6)" => "RJ45-Netzwerkanschluss (Cat 6)",
+        "Ponto de TV (coaxial)" => "Koaxialer TV-Anschluss",
+        "Ponto de Wi-Fi no teto (access point)" => "WLAN-Zugangspunkt an der Decke",
+        "Quadro de telecomunicações (rack / DG)" => {
+            "Telekommunikationsverteiler (Rack / Hauptverteiler)"
+        }
+        "Campainha" => "Türklingel",
+        "Torre de tomadas retrátil de embutir (furo 60 mm, 3 tomadas, plugue)" => {
+            "Versenkbare Steckdosensäule zum Einbau (Bohrung 60 mm, 3 Steckdosen, Netzstecker)"
+        }
+        "Torre de tomadas automática com indução (furo 85 mm, ligada à instalação)" => {
+            "Automatische Steckdosensäule mit induktiver Ladefläche (Bohrung 85 mm, Festanschluss)"
+        }
+        "Torre de 4 tomadas + USB e indução (furo 100 mm)" => {
+            "Steckdosensäule mit 4 Steckdosen, USB und induktiver Ladefläche (Bohrung 100 mm)"
+        }
+        "Caixa de tomadas de mesa (4 tomadas, RJ45, USB, HDMI; recorte 120×335 mm)" => {
+            "Tischanschlussbox (4 Steckdosen, RJ45, USB, HDMI, Ausschnitt 120×335 mm)"
+        }
+        "Tomada de embutir em móvel (furo 35 mm)" => "Möbeleinbausteckdose (Bohrung 35 mm)",
+        "Relé de automação (atrás do interruptor ou da luminária)" => {
+            "Schaltrelais zur Automatisierung (hinter dem Schalter oder der Leuchte)"
+        }
+        "Interruptor inteligente" => "Intelligenter Schalter",
+        "Dimmer" => "Dimmer",
+        "Sensor de presença de teto" => "Präsenzmelder zur Deckenmontage",
+        "Fechadura eletrônica" => "Elektronisches Türschloss",
+        "Ponto de água fria" => "Kaltwasseranschluss",
+        "Ponto de água quente" => "Warmwasseranschluss",
+        "Ponto de esgoto" => "Abwasseranschluss",
+        "Caixa sifonada 150×150×50 (ralo)" => "Bodenablauf mit Geruchsverschluss 150×150×50",
+        "Caixa sifonada 100×150×50 (ralo)" => "Bodenablauf mit Geruchsverschluss 100×150×50",
+        "Caixa sifonada 150×185×75 (ralo)" => "Bodenablauf mit Geruchsverschluss 150×185×75",
+        "Ralo sifonado 100 mm (fecho hídrico curto)" => {
+            "Bodenablauf 100 mm mit niedrigem Geruchsverschluss"
+        }
+        "Ralo seco 100 mm" => "Bodenablauf 100 mm ohne Geruchsverschluss",
+        "Ralo linear 70 cm (sem sifão)" => "Ablaufrinne 70 cm ohne Geruchsverschluss",
+        "Ralo linear sifonado 70 cm" => "Ablaufrinne 70 cm mit Geruchsverschluss",
+        "Ralo de águas pluviais (varanda descoberta, terraço)" => {
+            "Regenwasserablauf (ungedeckter Balkon, Terrasse)"
+        }
+        "Registro" => "Absperrventil",
+        "Caixa de gordura" => "Fettabscheider",
+        "Grelha de ventilação permanente (gás)" => "Lüftungsgitter für Dauerbelüftung (Gas)",
+        "Tubo de ventilação" => "Entlüftungsrohr",
+        "Caixa de inspeção" => "Revisionsschacht",
+        "Hidrômetro" => "Wasserzähler",
+        "Ponto de gás" => "Gasanschluss",
+        "Drywall 73 mm" => "Trockenbauwand 73 mm",
+        "Drywall 95 mm" => "Trockenbauwand 95 mm",
+        "Drywall 115 mm" => "Trockenbauwand 115 mm",
+        "Drywall 120 mm chapa dupla" => "Trockenbauwand 120 mm, doppelt beplankt",
+        "Tijolo cerâmico 9 cm" => "Mauerziegel 9 cm",
+        "Tijolo cerâmico 14 cm" => "Mauerziegel 14 cm",
+        "Tijolo cerâmico 19 cm" => "Mauerziegel 19 cm",
+        "Bloco de concreto 14 cm" => "Betonstein 14 cm",
+        "Bloco de concreto 19 cm" => "Betonstein 19 cm",
+        "Parede de concreto 10 cm" => "Betonwand 10 cm",
+        "Concreto armado 15 cm" => "Stahlbeton 15 cm",
+        "Steel frame 14 cm" => "Stahlrahmenbau 14 cm",
+        "Wood frame 10 cm" => "Holzrahmenbau 10 cm",
+        "Divisória de vidro" => "Glastrennwand",
+        "Montante 48 mm + 1 chapa de 12,5 mm em cada face" => {
+            "Ständerprofil 48 mm, je Seite eine Platte mit 12,5 mm"
+        }
+        "Montante 70 mm + 1 chapa de 12,5 mm em cada face" => {
+            "Ständerprofil 70 mm, je Seite eine Platte mit 12,5 mm"
+        }
+        "Montante 90 mm + 1 chapa de 12,5 mm em cada face" => {
+            "Ständerprofil 90 mm, je Seite eine Platte mit 12,5 mm"
+        }
+        "Montante 70 mm + 2 chapas de 12,5 mm em cada face (acústica)" => {
+            "Ständerprofil 70 mm, je Seite zwei Platten mit 12,5 mm (Schallschutz)"
+        }
+        "Bloco de 9 cm + reboco de 2,5 cm em cada face" => "Mauerstein 9 cm, je Seite 2,5 cm Putz",
+        "Bloco de 14 cm + reboco de 2,5 cm em cada face" => {
+            "Mauerstein 14 cm, je Seite 2,5 cm Putz"
+        }
+        "Bloco de 19 cm + reboco de 2,5 cm em cada face" => {
+            "Mauerstein 19 cm, je Seite 2,5 cm Putz"
+        }
+        "Bloco estrutural de 14 cm + revestimento de 1,5 cm em cada face" => {
+            "Tragender Mauerstein 14 cm, je Seite 1,5 cm Bekleidung"
+        }
+        "Bloco estrutural de 19 cm + revestimento de 1,5 cm em cada face" => {
+            "Tragender Mauerstein 19 cm, je Seite 1,5 cm Bekleidung"
+        }
+        "Concreto moldado in loco, sistema parede de concreto" => "Ortbetonwand",
+        "Parede estrutural de concreto armado" => "Tragende Stahlbetonwand",
+        "Perfil 90 mm + OSB e placa cimentícia/gesso" => {
+            "Profil 90 mm mit OSB- und Zement- oder Gipsbauplatte"
+        }
+        "Estrutura de madeira com fechamento em chapas" => "Holzrahmen mit Plattenbeplankung",
+        "Vidro temperado de 10 mm" => "Einscheibensicherheitsglas 10 mm",
+        "Madeira (réguas)" => "Holzdielen",
+        "Taco espinha de peixe" => "Fischgrätparkett",
+        "Porcelanato / cerâmica" => "Feinsteinzeug / Keramikfliesen",
+        "Azulejo metrô" => "Metrofliesen",
+        "Tijolo aparente" => "Sichtmauerwerk",
+        "Pedra" => "Stein",
+        "Cimento queimado" => "Geglätteter Zementboden",
+        "Mármore" => "Marmor",
+        "Carpete" => "Teppich",
+        "Grama" => "Gras",
+        "Água (piscina)" => "Wasser (Pool)",
+        "Deck de madeira" => "Holzterrasse",
+        "Projeto recuperado desta sessão." => "Projekt aus dieser Sitzung wiederhergestellt.",
+        "No terminal:" => "Im Terminal:",
+        "Os instaladores já registram sozinhos se o Claude Code estiver instalado." => {
+            "Die Installationsprogramme registrieren es automatisch, wenn Claude Code installiert ist."
+        }
+        "Configurações → Desenvolvedor → Editar configuração" => {
+            "Einstellungen → Entwickler → Konfiguration bearbeiten"
+        }
+        "Precisa do Node.js instalado para a ponte mcp-remote. Reinicie o Claude Desktop." => {
+            "Die MCP-Verbindung über mcp-remote benötigt Node.js. Anschließend Claude Desktop neu starten."
+        }
+        "Os instaladores já registram sozinhos se o Codex estiver instalado." => {
+            "Die Installationsprogramme registrieren es automatisch, wenn Codex installiert ist."
+        }
+        "Depois abra o Gemini CLI e peça o projeto." => {
+            "Gemini CLI öffnen und dort nach dem Projekt fragen."
+        }
+        "Use no modo agente do Copilot." => "Verwenden Sie es im Agentenmodus von Copilot.",
+        "Arquivo ~/.cursor/mcp.json" => "Datei ~/.cursor/mcp.json",
+        "Reinicie o Cursor depois de salvar." => "Cursor nach dem Speichern neu starten.",
+        "Outro app" => "Andere Anwendung",
+        "Nas configurações de MCP do app (Cline, Roo Code, Cherry Studio, LM Studio…)" => {
+            "In den MCP-Einstellungen der Anwendung (Cline, Roo Code, Cherry Studio, LM Studio…)"
+        }
+        "O que importa é o app falar MCP: o modelo pode ser qualquer um." => {
+            "Die Anwendung muss MCP unterstützen. Das verwendete KI-Modell ist frei wählbar."
+        }
+        "agora" => "gerade eben",
+        "há {} s" => "vor {} s",
+        "há {} min" => "vor {} min",
+        "há {} h" => "vor {} Std.",
+        "{} · {} chamadas" => "{} · {} Aufrufe",
+        "MCP · esperando sua IA" => "MCP · wartet auf eine KI-Verbindung",
+        "IA: só no aplicativo" => "KI-Funktionen in der Desktop-App",
+        "Conectar sua IA — clique para ver como" => "Anleitung zum Verbinden einer KI öffnen",
+        "IA" => "KI",
+        "{} conectado · {}" => "{} verbunden · {}",
+        "Nenhuma IA conectada ainda" => "Noch keine KI verbunden",
+        "Conectar sua IA…" => "KI verbinden …",
+        "Copiar o endereço do MCP" => "MCP-Adresse kopieren",
+        "Endereço copiado" => "Adresse kopiert",
+        "Conectar sua IA" => "KI verbinden",
+        "O editor abre uma porta MCP: a sua IA desenha aqui dentro, em centímetros, e você vê acontecer." => {
+            "Der Editor stellt eine MCP-Verbindung bereit. Eine verbundene KI zeichnet in Zentimetern, und die Änderungen erscheinen live im Editor."
+        }
+        "Agora" => "Aktueller Status",
+        "Servidor MCP ligado" => "MCP-Server aktiv",
+        "No navegador o editor roda sozinho: o MCP vive no aplicativo do computador." => {
+            "Im Browser läuft der Editor eigenständig. Der lokale MCP-Server ist Teil der Desktop-App."
+        }
+        "O servidor está desligado (--no-server): reabra o aplicativo sem essa opção." => {
+            "Der MCP-Server wurde mit --no-server deaktiviert. Die App ohne diese Option erneut öffnen."
+        }
+        "Nenhuma IA conectada ainda — siga os três passos abaixo." => {
+            "Noch keine KI verbunden. Die drei Schritte unten richten die Verbindung ein."
+        }
+        "1. Escolha o aplicativo de IA que você usa" => "1. KI-Anwendung auswählen",
+        "2. Cole isto onde ele pede" => "2. Den Text in das vorgesehene Feld einfügen",
+        "3. Peça alguma coisa" => "3. Eine Aufgabe eingeben",
+        "Quantas paredes tem este projeto? Depois coloque uma janela de 120 cm na sala." => {
+            "Wie viele Wände hat dieses Projekt? Setze danach ein 120 cm breites Fenster ins Wohnzimmer."
+        }
+        "Copiado" => "Kopiert",
+        "Últimas chamadas" => "Letzte Aufrufe",
+        "Nada ainda. Assim que sua IA usar uma ferramenta, ela aparece aqui." => {
+            "Noch keine Werkzeugaufrufe. Sobald die KI ein Werkzeug nutzt, erscheint der Aufruf hier."
+        }
+        "Baixar o aplicativo" => "App herunterladen",
+        "{} conectado · {} chamadas · {}" => "{} verbunden · {} Aufrufe · {}",
+        "{} conectou — sua IA já pode desenhar aqui" => {
+            "{} ist verbunden und kann jetzt im Editor zeichnen"
+        }
+        "Registrar agora" => "Jetzt registrieren",
+        "Registrando…" => "Registrierung läuft …",
+        "Roda esse mesmo comando aqui, sem abrir o terminal." => {
+            "Führt denselben Befehl direkt aus, ohne ein Terminal zu öffnen."
+        }
+        "Registrado no {} — agora é só pedir" => {
+            "Bei {} registriert. Jetzt kann die KI eine Aufgabe übernehmen."
+        }
+        "Não deu para registrar: {}" => "Registrierung fehlgeschlagen: {}",
+        "Ligue e esta aba ganha um endereço que a sua IA alcança. O projeto não sai daqui: o servidor no meio só passa recados." => {
+            "Nach dem Einschalten erhält der Tab eine Adresse, über die eine KI ihn erreichen kann. Das Projekt bleibt im Tab. Der Vermittlungsserver leitet nur Nachrichten weiter."
+        }
+        "Ligar o MCP nesta aba" => "MCP in diesem Tab aktivieren",
+        "Ligando…" => "Verbindung wird eingerichtet …",
+        "Esta aba está no ar para a sua IA" => "Dieser Tab ist für die KI erreichbar",
+        "Quem tiver o endereço abaixo pode editar este projeto: trate como senha." => {
+            "Mit dieser Adresse lässt sich das Projekt bearbeiten. Die Adresse wie ein Passwort behandeln."
+        }
+        "Não deu para ligar: {}" => "Aktivierung fehlgeschlagen: {}",
+        "Tentar de novo" => "Nochmal versuchen",
+        "{} só no aplicativo do computador: aqui ele renderiza na CPU e travaria a aba" => {
+            "{} ist in der Desktop-App verfügbar. Im Browser würde das Rendern über die CPU den Tab blockieren."
+        }
+        "MCP desligado · ligar" => "MCP deaktiviert · einschalten",
+        "Desligar" => "Ausschalten",
+        "o relay recusou esta aba — ligue de novo" => {
+            "Der Vermittlungsserver hat diesen Tab abgelehnt. Die Verbindung erneut aktivieren."
+        }
+        "Conectado como {}" => "Als {} angemeldet",
+        "Com este endereço, o Claude, o ChatGPT e outras IAs chegam nesta aba entrando com a sua conta." => {
+            "Mit dieser Adresse können Claude, ChatGPT und andere KI-Anwendungen nach der Anmeldung mit dem eigenen Konto auf diesen Tab zugreifen."
+        }
+        "Entrar para usar no Claude e no ChatGPT" => "Anmelden, um Claude und ChatGPT zu verbinden",
+        "Com uma conta, a sua IA chega nesta aba por um endereço fixo, sem colar nada." => {
+            "Mit einem Konto ist dieser Tab für die KI über eine feste Adresse erreichbar. Ein manuelles Einfügen entfällt."
+        }
+        "Fecha o endereço. A sua IA perde o acesso na hora; o projeto continua aqui." => {
+            "Deaktiviert die Adresse. Der Zugriff endet sofort und das Projekt bleibt in diesem Tab."
+        }
+        "Conectar sua IA (no navegador, liga e desliga)" => {
+            "KI verbinden (Browserzugriff ein- oder ausschalten)"
+        }
+        "3D" => "3D",
+        "Catálogo · Planta · 3D (telas estreitas)" => {
+            "Katalog · Grundriss · 3D (schmale Bildschirme)"
+        }
+        "o servidor que leva a sua IA até esta aba não respondeu — no aplicativo do computador o MCP não precisa dele" => {
+            "Der Vermittlungsserver antwortet nicht. In der Desktop-App läuft MCP ohne diesen Vermittlungsserver."
+        }
+        "Disciplina, camadas e andares" => "Fachplanung, Ebenen und Geschosse",
+        "IA · esperando" => "KI · wartet auf Verbindung",
+        "Conectar IA" => "KI verbinden",
+        "{} conectado · {} chamadas" => "{} verbunden · {} Aufrufe",
+        "Esperando a sua IA chegar" => "Warte auf eine KI-Verbindung",
+        "Ainda não dá para alcançar esta janela" => "Dieses Fenster ist noch nicht erreichbar",
+        "Escolha o aplicativo de IA que você usa" => "KI-Anwendung auswählen",
+        "Cole isto onde ele pede" => "Den Text in das vorgesehene Feld einfügen",
+        "Peça alguma coisa" => "Eine Aufgabe eingeben",
+        "o endereço guardado não vale mais — ligue de novo" => {
+            "Die gespeicherte Adresse ist ungültig. Die Verbindung erneut aktivieren."
+        }
+        "No ar, esperando a sua IA" => "Bereit für eine KI-Verbindung",
+        "Quem tiver esse endereço edita este projeto: trate como senha." => {
+            "Mit dieser Adresse lässt sich das Projekt bearbeiten. Die Adresse wie ein Passwort behandeln."
+        }
+        "cooktop" => "Kochfeld",
+        "Controle de câmera" => "Kamerasteuerung",
+        "Pavimento e altura do olho" => "Geschoss & Augenhöhe",
+        "Térreo único (0.00 m)" => "Eingeschossig (0.00 m)",
+        "Posição, elevação e lente" => "Position, Höhe & Objektiv",
+        "Pontos de vista salvos" => "Gespeicherte Blickpunkte",
+        "Altura do olho" => "Augenhöhe",
+        "Sentado" => "Sitzend",
+        "Alto" => "Hoch",
+        "Nivelar (0°)" => "Waagerecht (0°)",
+        "Avançar" => "Vorwärts",
+        "Recuar" => "Zurück",
+        "Subir {} cm" => "{} cm höher",
+        "Descer {} cm" => "{} cm tiefer",
+        "Atualizar o ponto de vista com a câmera atual" => {
+            "Blickpunkt mit der aktuellen Kamera aktualisieren"
+        }
+        "Excluir ponto de vista salvo" => "Gespeicherten Blickpunkt löschen",
+        "Atualizar {}" => "{} aktualisieren",
+        "Excluir {}" => "{} löschen",
+        "Nome do ponto de vista…" => "Name des Blickpunkts…",
+        "Passe para o modo visitante para salvar a câmera" => {
+            "In den Besuchermodus wechseln, um die Kamera zu speichern"
+        }
+        "Direção ({})" => "Richtung ({})",
+        "Alinhar à esquerda" => "Links ausrichten",
+        "Centralizar na horizontal" => "Horizontal zentrieren",
+        "Alinhar à direita" => "Rechts ausrichten",
+        "Alinhar em cima" => "Oben ausrichten",
+        "Centralizar na vertical" => "Vertikal zentrieren",
+        "Alinhar embaixo" => "Unten ausrichten",
+        "Agrupar" => "Gruppieren",
+        "Desagrupar" => "Gruppierung aufheben",
+        "Alinhar e distribuir" => "Ausrichten und verteilen",
+        "Distribuir na horizontal" => "Horizontal verteilen",
+        "Distribuir na vertical" => "Vertikal verteilen",
+        "Desligado" => "Aus",
+        "A placa de vídeo parou e o editor foi reaberto. O que não estava salvo foi guardado." => {
+            "Die Grafikkarte ist ausgefallen und der Editor wurde neu geöffnet. Was nicht gespeichert war, wurde aufbewahrt."
+        }
+        "⚠ A placa de vídeo ficou sem memória: parte da cena pode não aparecer." => {
+            "⚠ Die Grafikkarte hat keinen Speicher mehr: Teile der Szene werden eventuell nicht angezeigt."
+        }
+        "Não foi possível abrir o editor" => "Der Editor konnte nicht geöffnet werden",
+        "O editor não conseguiu usar a placa de vídeo deste computador: {}" => {
+            "Der Editor konnte die Grafikkarte dieses Computers nicht verwenden: {}"
+        }
+        "Atualize o driver de vídeo e abra de novo. Numa máquina virtual ou sem driver de vídeo, o editor no navegador funciona: {}" => {
+            "Aktualisieren Sie den Grafiktreiber und öffnen Sie ihn erneut. Auf einer virtuellen Maschine oder ohne Grafiktreiber funktioniert der Editor im Browser: {}"
+        }
+        "Recuperar projeto" => "Projekt wiederherstellen",
+        "O programa foi fechado sem salvar este projeto. Uma cópia automática ficou guardada." => {
+            "Das Programm wurde beendet, ohne dieses Projekt zu speichern. Eine automatische Kopie wurde aufbewahrt."
+        }
+        "Recuperar" => "Wiederherstellen",
+        "Salvamento automático" => "Automatisch speichern",
+        "Guarda uma cópia do projeto com alterações não salvas; se o programa fechar sem salvar, ela é oferecida ao abrir de novo." => {
+            "Bewahrt eine Kopie eines Projekts mit ungespeicherten Änderungen auf; wird das Programm ohne Speichern beendet, wird sie beim nächsten Start angeboten."
+        }
+        "Pavimento" => "Geschoss",
+        "Lista de móveis" => "Möbelliste",
+        "Lista de móveis…" => "Möbelliste…",
+        "Todos os pavimentos" => "Alle Geschosse",
+        "Exportar CSV…" => "CSV exportieren…",
+        "Nenhum móvel neste pavimento: arraste peças do catálogo para a planta." => {
+            "Keine Möbel in diesem Geschoss: Elemente aus dem Katalog auf den Grundriss ziehen."
+        }
+        "Ordenar por esta coluna" => "Nach dieser Spalte sortieren",
+        "Clique numa linha para selecionar a peça na planta; clique duas vezes para modificá-la." => {
+            "Eine Zeile anklicken, um das Element im Grundriss auszuwählen; doppelklicken, um es zu ändern."
+        }
+        "Imprimir…" => "Drucken…",
+        "Imprimir" => "Drucken",
+        "Carta (Letter)" => "Letter",
+        "Ajustada à folha" => "An Seite anpassen",
+        "Papel" => "Papier",
+        "Orientação" => "Ausrichtung",
+        "Retrato" => "Hochformat",
+        "Paisagem" => "Querformat",
+        "Escala da planta" => "Grundrissmaßstab",
+        "Incluir" => "Einschließen",
+        "Planta do pavimento" => "Grundriss des Geschosses",
+        "O PDF abre numa aba nova; imprima de lá." => {
+            "Das PDF öffnet sich in einem neuen Tab; von dort drucken."
+        }
+        "O PDF vai para a impressora padrão do sistema; sem ela, abre no visualizador de PDF." => {
+            "Das PDF geht an den Standarddrucker des Systems; ohne ihn öffnet es sich im PDF-Betrachter."
+        }
+        "Salvar PDF…" => "PDF speichern…",
+        "Imprimindo" => "Druckvorgang läuft …",
+        "Enviado para a impressora." => "An den Drucker gesendet.",
+        "nenhuma impressora nem visualizador de PDF encontrados" => {
+            "weder Drucker noch PDF-Betrachter gefunden"
+        }
+        "Quantas vezes a imagem se repete (2 desenha pela metade)" => {
+            "Wie oft sich das Bild wiederholt (2 zeichnet es halb so groß)"
+        }
+        "Restaurar" => "Zurücksetzen",
+        "Volta ao material do arquivo" => "Zurück zum Material der Datei",
+        "Teto inclinado" => "Schräge Decke",
+        "O teto acompanha o perfil das paredes (empenas, meia-água) em vez de ficar plano na altura do pavimento" => {
+            "Die Decke folgt dem Profil der Wände (Giebel, Pultdach), statt flach auf Geschosshöhe zu bleiben"
+        }
+        "Cor da luz" => "Lichtfarbe",
+        "Materiais do modelo" => "Materialien des Modells",
+        "Lendo o modelo…" => "Modell wird gelesen …",
+        "O modelo não tem materiais com nome." => "Das Modell hat keine benannten Materialien.",
+        "A cada {} min" => "Alle {} Min.",
+        "Salvo automaticamente há {} min." => "Vor {} Min. automatisch gespeichert.",
+        "Lista de móveis salva em {}" => "Möbelliste gespeichert unter {}",
+        "Sem impressora pelo sistema: o PDF foi entregue ao visualizador de PDF; se ele não abrir, abra o arquivo {}" => {
+            "Kein Systemdrucker: Das PDF wurde an den PDF-Betrachter übergeben; öffnet es sich nicht, die Datei {} öffnen"
+        }
+        "⚠ Falha ao imprimir: {}" => "⚠ Drucken fehlgeschlagen: {}",
+        "Agrupar · Desagrupar" => "Gruppieren · Gruppierung aufheben",
+        "O navegador não abriu a aba nova: o PDF foi baixado; imprima de lá." => {
+            "Der Browser hat den neuen Tab nicht geöffnet: Das PDF wurde heruntergeladen; von dort drucken."
+        }
+        "⚠ Outra tarefa estava em andamento: o PDF não foi salvo. Tente de novo." => {
+            "⚠ Eine andere Aufgabe lief: Das PDF wurde nicht gespeichert. Bitte erneut versuchen."
+        }
+        "Escada" => "Treppe",
+        "Forma" => "Form",
+        "Em L" => "L-förmig",
+        "Em U" => "U-förmig",
+        "Caracol" => "Wendeltreppe",
+        "Espelhos" => "Steigungen",
+        "Automático" => "Automatisch",
+        "Piso do degrau" => "Auftritt",
+        "Largura do lance" => "Laufbreite",
+        "Degraus em leque" => "Gewendelte Stufen",
+        "Patamar" => "Podest",
+        "Coluna" => "Spindel",
+        "Virar à esquerda" => "Links drehend",
+        "Corrimão" => "Handlauf",
+        "Espelho {} · piso {} · 2E+P {}" => "Steigung {} · Auftritt {} · 2S+A {}",
+        "Fora da faixa confortável: espelho até 18 cm, piso de 25 cm ou mais, 2E+P de 60 a 66 cm." => {
+            "Außerhalb des bequemen Bereichs: Steigung bis 18 cm, Auftritt ab 25 cm, 2S+A von 60 bis 66 cm."
+        }
+        "Escada em L" => "Viertelgewendelte Treppe",
+        "Escada em U" => "Halbgewendelte Treppe",
+        "Escada caracol" => "Wendeltreppe",
+        "Gerar telhado" => "Dach erzeugen",
+        "Gerar telhado…" => "Dach erzeugen …",
+        "Sobre" => "Über",
+        "As paredes do pavimento" => "Die Wände des Geschosses",
+        "Os cômodos selecionados" => "Die ausgewählten Räume",
+        "Quatro águas" => "Walmdach",
+        "Duas águas" => "Satteldach",
+        "Uma água" => "Pultdach",
+        "Beiral" => "Dachüberstand",
+        "Altura do beiral" => "Traufhöhe",
+        "As paredes passam a seguir o telhado. Contornos com ângulos retos ou convexos." => {
+            "Die Wände folgen dann dem Dach. Umrisse mit rechten Winkeln oder konvexe."
+        }
+        "Não há paredes nem cômodos para cobrir com um telhado." => {
+            "Es gibt keine Wände oder Räume, die ein Dach decken könnte."
+        }
+        "O contorno precisa de pelo menos 3 cantos em volta de uma área." => {
+            "Der Umriss braucht mindestens 3 Ecken um eine Fläche."
+        }
+        "Um telhado de duas águas precisa de um contorno com ângulos retos; use quatro águas ou uma água." => {
+            "Ein Satteldach braucht einen Umriss mit rechten Winkeln; wählen Sie Walmdach oder Pultdach."
+        }
+        "Este contorno não tem ângulos retos nem é convexo; use uma água, ou vários telhados." => {
+            "Dieser Umriss hat weder rechte Winkel noch ist er konvex; wählen Sie Pultdach oder mehrere Dächer."
+        }
+        "O contorno não deixou nenhuma água de telhado." => "Der Umriss ergab keine Dachfläche.",
+        "Não foi possível gerar o telhado: {}" => "Das Dach konnte nicht erzeugt werden: {}",
+        "O contorno se cruza; desenhe-o sem lados que se cruzem." => {
+            "Der Umriss kreuzt sich selbst; zeichnen Sie ihn ohne sich kreuzende Seiten."
+        }
+        "O beiral fecha um recorte do contorno (os beirais se cruzariam); use um beiral menor." => {
+            "Der Dachüberstand schließt eine Einbuchtung des Umrisses (die Traufen würden sich kreuzen); wählen Sie einen kleineren Überstand."
+        }
+        "DXF para CAD (camadas, cm)…" => "DXF für CAD (Layer, cm) …",
+        "Assistente de IA: peça em texto e ele desenha" => {
+            "KI-Assistent: in Worten bitten, er zeichnet"
+        }
+        "Parado. O que já foi feito volta com um Ctrl+Z." => {
+            "Angehalten. Das Erledigte lässt sich mit einem Strg+Z rückgängig machen."
+        }
+        "Parei no limite de passos deste pedido." => "Am Schrittlimit dieser Anfrage angehalten.",
+        "A resposta passou do tamanho máximo." => "Die Antwort hat die Höchstlänge überschritten.",
+        "O provedor recusou o pedido." => "Der Anbieter hat die Anfrage abgelehnt.",
+        "Parei antes de passar do teto de gasto deste pedido." => {
+            "Angehalten, bevor das Ausgabenlimit dieser Anfrage überschritten wurde."
+        }
+        "Assistente" => "Assistent",
+        "Trocar provedor ou modelo" => "Anbieter oder Modell wechseln",
+        "Peça o que quiser no projeto aberto, como um quarto de 4 × 5 m mobiliado ou uma sala mais iluminada. Cada pedido se desfaz com um Ctrl+Z." => {
+            "Bitten Sie im offenen Projekt um alles, etwa ein möbliertes Schlafzimmer von 4 × 5 m oder ein helleres Wohnzimmer. Jede Anfrage lässt sich mit einem Strg+Z rückgängig machen."
+        }
+        "Custo: o que o seu provedor cobrar (modelo sem preço na tabela)." => {
+            "Kosten: was Ihr Anbieter berechnet (Modell nicht in der Preistabelle)."
+        }
+        "O que fazer no projeto?" => "Was soll im Projekt geschehen?",
+        "Parar" => "Anhalten",
+        "Enviar" => "Senden",
+        "Nova conversa" => "Neues Gespräch",
+        "Quem responde?" => "Wer antwortet?",
+        "modelo local, experimental" => "lokales Modell, experimentell",
+        "sua chave" => "Ihr Schlüssel",
+        "Pensar mais (modelo maior, custa cerca de 8 vezes mais)" => {
+            "Mehr nachdenken (größeres Modell, etwa 8-mal so teuer)"
+        }
+        "Endereço do Ollama" => "Ollama-Adresse",
+        "Chave guardada. Cole outra para trocar." => {
+            "Schlüssel gespeichert. Fügen Sie einen anderen ein, um ihn zu ersetzen."
+        }
+        "Sua chave de API" => "Ihr API-Schlüssel",
+        "A chave fica guardada neste navegador e qualquer script desta página consegue lê-la. Use uma chave com limite de gasto no provedor." => {
+            "Der Schlüssel wird in diesem Browser gespeichert, und jedes Skript dieser Seite kann ihn lesen. Verwenden Sie einen Schlüssel mit Ausgabenlimit beim Anbieter."
+        }
+        "A chave fica no chaveiro do sistema e vai direto ao provedor: o 3D New Era nunca a vê." => {
+            "Der Schlüssel bleibt im Schlüsselbund des Systems und geht direkt an den Anbieter: 3D New Era sieht ihn nie."
+        }
+        "Esquecer a chave" => "Schlüssel vergessen",
+        "Pronto" => "Fertig",
+        "Usar créditos do 3D New Era" => "3D-New-Era-Guthaben verwenden",
+        "Em breve: o assistente sem conta em provedor, pagando antes só o que for usar. Nada é vendido ainda." => {
+            "Demnächst: der Assistent ohne Konto bei einem Anbieter, im Voraus bezahlt nur für das, was Sie nutzen. Noch wird nichts verkauft."
+        }
+        "Anotado. Avisamos quando existir." => "Notiert. Wir melden uns, wenn es das gibt.",
+        "Me avise" => "Benachrichtigen",
+        "Assistente de IA" => "KI-Assistent",
+        "Créditos concedidos" => "Gutgeschriebenes Guthaben",
+        "Compra de créditos" => "Guthabenkauf",
+        "Créditos vencidos" => "Verfallenes Guthaben",
+        "Foto renderizada" => "Gerendertes Foto",
+        "Vídeo renderizado" => "Gerendertes Video",
+        "Ajuste" => "Korrektur",
+        "Foto" => "Foto",
+        "Vídeo, por segundo" => "Video, pro Sekunde",
+        "rascunho" => "Entwurf",
+        "boa" => "gut",
+        "máxima" => "maximal",
+        "Não foi possível guardar a sessão: {}" => {
+            "Die Sitzung konnte nicht gespeichert werden: {}"
+        }
+        "O tempo para entrar acabou. Tente de novo." => {
+            "Die Zeit für die Anmeldung ist abgelaufen. Versuchen Sie es erneut."
+        }
+        "Não foi possível ler os créditos: {}" => "Das Guthaben konnte nicht gelesen werden: {}",
+        "A sessão terminou. Entre de novo com a sua conta." => {
+            "Ihre Sitzung ist beendet. Melden Sie sich erneut mit Ihrem Konto an."
+        }
+        "Esta página não consegue receber a entrada." => {
+            "Diese Seite kann die Anmeldung nicht empfangen."
+        }
+        "Não foi possível entrar: {}" => "Anmeldung nicht möglich: {}",
+        "A entrada foi recusada no navegador." => "Die Anmeldung wurde im Browser abgelehnt.",
+        "Pronto. Pode fechar esta aba e voltar ao 3D New Era AI." => {
+            "Fertig. Sie können diesen Tab schließen und zu 3D New Era AI zurückkehren."
+        }
+        "Não foi possível entrar. Volte ao 3D New Era AI e tente de novo." => {
+            "Anmeldung nicht möglich. Kehren Sie zu 3D New Era AI zurück und versuchen Sie es erneut."
+        }
+        "Sem créditos para este pedido. Veja o saldo em Créditos, ou use a sua própria chave." => {
+            "Nicht genug Guthaben für diese Anfrage. Sehen Sie den Stand unter Guthaben ein oder verwenden Sie Ihren eigenen Schlüssel."
+        }
+        "O assistente hospedado está desligado agora. Use a sua própria chave enquanto isso." => {
+            "Der gehostete Assistent ist gerade ausgeschaltet. Verwenden Sie in der Zwischenzeit Ihren eigenen Schlüssel."
+        }
+        "O assistente hospedado chegou ao limite de hoje. Tente amanhã, ou use a sua própria chave." => {
+            "Der gehostete Assistent hat sein Tageslimit erreicht. Versuchen Sie es morgen oder verwenden Sie Ihren eigenen Schlüssel."
+        }
+        "A sessão foi renovada no meio do pedido. Envie de novo para continuar." => {
+            "Die Sitzung wurde mitten in der Anfrage erneuert. Senden Sie sie erneut, um fortzufahren."
+        }
+        "Saldo: {} créditos" => "Guthaben: {} Credits",
+        "Saldo: …" => "Guthaben: …",
+        "Créditos" => "Guthaben",
+        "Saldo, extrato e preços" => "Guthaben, Auszug und Preise",
+        "créditos da sua conta" => "Guthaben Ihres Kontos",
+        "Sair da conta" => "Abmelden",
+        "Esperando a entrada no navegador…" => "Warten auf die Anmeldung im Browser …",
+        "Abrir a página de entrada" => "Anmeldeseite öffnen",
+        "O assistente sem conta em provedor: entre com a sua conta do 3D New Era e use os créditos dela. Durante o teste os créditos são concedidos; ainda não há compra." => {
+            "Der Assistent ohne Konto bei einem Anbieter: Melden Sie sich mit Ihrem 3D-New-Era-Konto an und nutzen Sie dessen Guthaben. Während des Tests wird Guthaben gutgeschrieben; noch wird nichts verkauft."
+        }
+        "Usar créditos do 3D New Era — entrar" => "3D-New-Era-Guthaben verwenden — anmelden",
+        "{} créditos" => "{} Credits",
+        "Do plano: {} · De pacotes: {}" => "Aus dem Tarif: {} · Aus Paketen: {}",
+        "Durante o teste os créditos são concedidos pelo 3D New Era; ainda não há compra." => {
+            "Während des Tests schreibt 3D New Era das Guthaben gut; noch wird nichts verkauft."
+        }
+        "Extrato" => "Auszug",
+        "Nada no extrato ainda." => "Noch nichts im Auszug.",
+        "Preço de cada render" => "Preis pro Rendering",
+        "até {} MP" => "bis {} MP",
+        "Tabela de preços de {}" => "Preisliste vom {}",
+        "Atualizar" => "Aktualisieren",
+        "Entre com a sua conta do 3D New Era para usar os créditos." => {
+            "Melden Sie sich mit Ihrem 3D-New-Era-Konto an, um das Guthaben zu nutzen."
+        }
+        "Não foi possível renovar a sessão: {}" => {
+            "Die Sitzung konnte nicht erneuert werden: {}"
+        }
+        "Escolha um modelo antes." => "Wählen Sie zuerst ein Modell.",
+        "Falta a chave de API." => "Der API-Schlüssel fehlt.",
+        "o provedor não respondeu a esta página (rede, ou ele não aceita chamadas do navegador)" => {
+            "der Anbieter hat dieser Seite nicht geantwortet (Netzwerk, oder er nimmt keine Aufrufe aus dem Browser an)"
+        }
+        "Erro do provedor: {}" => "Fehler des Anbieters: {}",
+        "Custo estimado desta conversa: US$ {}" => "Geschätzte Kosten dieses Gesprächs: {} US-$",
+        // The assistant as a chat.
+        "Conferindo o layout" => "Grundriss wird geprüft …",
+        "Procurando no catálogo" => "Katalog wird durchsucht …",
+        "Colocando móveis" => "Möbel werden platziert …",
+        "Escolhendo acabamentos" => "Oberflächen werden gewählt …",
+        "Projetando a marcenaria" => "Schreinerarbeiten werden entworfen …",
+        "Verificando o projeto" => "Projekt wird geprüft …",
+        "Gerando imagem" => "Bild wird erzeugt …",
+        "Pensando…" => "Denkt nach …",
+        "Feito" => "Fertig",
+        "{} passo|{} passos" => "{} Schritt|{} Schritte",
+        "Ver os passos" => "Schritte anzeigen",
+        "Modelo local: {}" => "Lokales Modell: {}",
+        "Sua chave: {}" => "Ihr Schlüssel: {}",
+        "Entre e ganhe {} fotos grátis na nuvem" => {
+            "Melden Sie sich an und erhalten Sie {} kostenlose Cloud-Fotos"
+        }
+        "O assistente funciona com créditos: assine o Pro ou compre um pacote quando precisar." => {
+            "Der Assistent läuft mit Credits: Abonnieren Sie Pro oder kaufen Sie bei Bedarf ein Paket."
+        }
+        "Entrar" => "Anmelden",
+        "{} de {} fotos grátis" => "{} von {} kostenlosen Fotos übrig",
+        "Foto na nuvem, depois das grátis: {} créditos" => {
+            "Cloud-Foto nach den kostenlosen: {} Credits"
+        }
+        "Assinar Pro" => "Pro abonnieren",
+        "Comprar créditos" => "Credits kaufen",
+        "Seus créditos acabaram" => "Ihre Credits sind aufgebraucht",
+        "Assine o Pro ou compre um pacote para continuar. Os créditos entram assim que o pagamento é confirmado." => {
+            "Abonnieren Sie Pro oder kaufen Sie ein Paket, um weiterzumachen. Die Credits kommen an, sobald die Zahlung bestätigt ist."
+        }
+        "Pro · US$ {}/ano" => "Pro · {} US-$/Jahr",
+        "Pro · US$ {}/mês" => "Pro · {} US-$/Monat",
+        "Pro · US$ {}" => "Pro · {} US-$",
+        "{} créditos · US$ {}" => "{} Credits · {} US-$",
+        "Código da conta" => "Kontocode",
+        "Vai pagar com outro e-mail? Cole este código na nota do Buy Me a Coffee." => {
+            "Zahlen Sie mit einer anderen E-Mail? Fügen Sie diesen Code in die Notiz bei Buy Me a Coffee ein."
+        }
+        "Mobiliar um quarto 4×5 m" => "Ein Schlafzimmer von 4×5 m einrichten",
+        "Corrigir móveis virados para a parede" => "Möbel korrigieren, die zur Wand zeigen",
+        "Gerar uma foto da sala" => "Ein Foto vom Wohnzimmer erzeugen",
+        "Iluminar melhor a cozinha" => "Die Küche besser beleuchten",
+        "O que vamos fazer no projeto?" => "Was machen wir im Projekt?",
+        "Peça em palavras: o assistente desenha, mobilia e gera imagens no projeto aberto. Cada pedido se desfaz com um Ctrl+Z." => {
+            "Bitten Sie in Worten: Der Assistent zeichnet, richtet ein und erzeugt Bilder im offenen Projekt. Jede Anfrage lässt sich mit einem Strg+Z rückgängig machen."
+        }
+        "Padrão · ~{} créditos" => "Standard · ~{} Credits",
+        "Pensar mais · ~{} créditos" => "Gründlicher · ~{} Credits",
+        "Padrão · sua chave" => "Standard · Ihr Schlüssel",
+        "Pensar mais · sua chave" => "Gründlicher · Ihr Schlüssel",
+        "Pensar mais usa um modelo maior: acerta mais e custa cerca de 8 vezes mais." => {
+            "Gründlicher nutzt ein größeres Modell: trifft öfter und kostet etwa achtmal so viel."
+        }
+        "Avançado: usar sua própria chave" => "Erweitert: eigenen Schlüssel verwenden",
+        "O assistente usa os créditos do 3D New Era. Aqui ele passa a usar a sua própria chave de API, que vai direto ao provedor e é cobrada por ele, ou um modelo no seu computador, de graça." => {
+            "Der Assistent nutzt das Guthaben von 3D New Era. Hier kann er stattdessen Ihren eigenen API-Schlüssel verwenden, der direkt an den Anbieter geht und von ihm abgerechnet wird, oder kostenlos ein Modell auf Ihrem Computer."
+        }
+        "Sem créditos para este pedido." => "Nicht genug Credits für diese Anfrage.",
+        "Falta a chave de API. Cole-a em Preferências › Avançado." => {
+            "Der API-Schlüssel fehlt. Fügen Sie ihn unter Einstellungen › Erweitert ein."
+        }
+        _ => return None,
+    })
+}

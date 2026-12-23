@@ -1,0 +1,130 @@
+//! Core domain of 3D New Era AI.
+//!
+//! This crate knows nothing about windows, GPUs or networks. Every client —
+//! the desktop UI, the MCP server, the HTTP API — mutates a [`Home`] through
+//! the same [`Command`]s executed by a [`Document`], so undo/redo and change
+//! tracking behave identically no matter who made the change.
+//!
+//! All lengths are in **centimeters**, matching architectural drawings.
+
+// std's clock panics in a browser: see clippy.toml.
+#![cfg_attr(target_arch = "wasm32", warn(clippy::disallowed_methods))]
+
+mod analysis;
+mod annotations;
+pub mod arrange;
+mod ceiling;
+pub mod collab;
+mod command;
+mod detect;
+mod document;
+pub mod electrical;
+mod elements;
+mod error;
+pub mod front;
+mod furniture;
+mod geometry;
+pub mod guard;
+mod home;
+mod ids;
+pub mod images;
+pub mod inventory;
+mod joins;
+mod layers;
+mod levels;
+pub mod library;
+pub mod lighting;
+mod materials;
+pub mod measure;
+pub mod mounting;
+pub mod opens;
+pub mod ops;
+pub mod plumbing;
+pub mod progress;
+mod project;
+mod roof_fit;
+mod roof_gen;
+pub mod routing;
+mod solid;
+mod stairs;
+pub mod standards;
+mod style;
+pub mod tape;
+pub mod text;
+mod units;
+pub mod vfs;
+pub mod vocabulary;
+pub mod wall_ends;
+mod wallrun;
+pub mod wifi;
+
+pub use analysis::{
+    Issue, Overlap, Storeys, check_layout, check_layout_in, door_blocked_by, door_swing,
+};
+pub use annotations::{
+    PlanAnnotations, ReferenceItem, RoomReference, TAG_KEY, auto_dimensions, cleared_references,
+    fold, room_references, untagged_references,
+};
+pub use ceiling::{CeilingTriangle, room_ceiling};
+pub use command::Command;
+pub use detect::{
+    detect_room, detect_room_with_dividers, interior_point, rooms_following_walls,
+    rooms_sharing_a_space,
+};
+pub use document::{Document, FIRST_VARIANT_NAME, SharedDocument, Variant, VariantInfo};
+pub use elements::{
+    BackgroundImage, Baseboard, Compass, Dimension, Element, Hold, Label, Level, Room, RoomUse,
+    Wall,
+};
+pub use error::{CoreError, CoreResult};
+pub use furniture::{
+    FarModel, Furniture, Light, LightSource, Measure, ModelMaterial, ModelPart, ModelTransform,
+    Opening, OpeningKind, PieceInfo, PieceLocks, Reference, Sash, SolidShape, WallCut, WallCutOut,
+    align_to_wall, cut_outline, reseat_in_wall, wall_cuts,
+};
+pub use geometry::{
+    Point2, clamp_within, polygon_area, polygon_centroid, signed_area, to_polygon, triangulate,
+};
+pub use home::Home;
+pub use ids::{
+    DimensionId, ElementId, FurnitureId, LabelId, LevelId, ParseIdError, PolylineId, RoomId, WallId,
+};
+pub use joins::{JOIN_TOLERANCE, TOUCH_TOLERANCE, wall_outlines, weld_ends, weld_ends_within};
+pub use layers::{LAYER_KEY, PlanLayer, layer_in_group, layer_of};
+pub use levels::{FloorShape, floor_shapes, stair_holes};
+pub use lighting::{LampType, RoomLighting};
+pub use materials::{Material, Pattern, WALL_TYPES, WallFamily, WallType, wall_type};
+pub use measure::{
+    AnnotationCheck, Axis, Clearance, Dir, LooseEnd, Obstacle, Solid, Span, Stale,
+    anchor_dimensions, built_frame, check_annotations, clearance, dimensions_following,
+    element_bounds, facing, facing_disagrees, free_span, hold_point, loose_end, obstacles,
+    plan_bounds, stale_annotations, wall_bounds,
+};
+pub use project::{
+    BundledFiles, PROJECT_EXTENSION, Project, ProjectError, SaveReport, cache_dir,
+    from_project_json, model_companions, mtl_map_file, open_project, project_from_bytes,
+    resolve_asset, resolve_project_path, save_project, save_project_report, temp_dir,
+    to_project_bytes, to_project_json,
+};
+pub use roof_fit::{
+    ROOF_FIT_ABOVE, ROOF_FIT_KEY, RoofFit, fit_commands, fit_to_roof, roof_height_at,
+};
+pub use roof_gen::{
+    ROOF_GABLE_NEEDS_RIGHT_ANGLES, ROOF_NEEDS_RIGHT_ANGLES, ROOF_NO_FACE, ROOF_NO_OUTLINE,
+    ROOF_OUTLINE_CROSSES, ROOF_OVERHANG_CLOSES, ROOF_SKYLIGHT_OFF, RoofFace, RoofKind, RoofParams,
+    Skylight, generate_roof, roof_commands, roof_faces, roof_group, rooms_outline, walls_outline,
+};
+pub use stairs::{
+    BLONDEL, MAX_RISER, MOST_RISERS, STAIR_CUT, Stair, StairLayout, StairShape, Step,
+    blondel_going, stair_rise, stair_risers,
+};
+pub use standards::{
+    Confidence, MunicipalCode, Place, Severity, Standard, Tier, municipal, standard,
+};
+pub use style::{
+    ArrowStyle, Camera, Cameras, DashStyle, Discipline, DrawingMode, Environment, LineCap,
+    LineJoin, PaperOrientation, PhotoSettings, Polyline, PrintSettings, Properties, TextAlign,
+    TextStyle, VideoSettings,
+};
+pub use units::LengthUnit;
+pub use wallrun::{RunBlock, RunObstacle, WallRun, wall_run};

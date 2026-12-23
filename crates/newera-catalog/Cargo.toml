@@ -1,0 +1,23 @@
+[package]
+name = "newera-catalog"
+description = "Parametric furniture catalog for 3D New Era AI: 3D models and plan symbols at exact sizes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[features]
+# Leaves the finished products' files out of a wasm32 build, for a page that
+# fetches them beside it (the browser editor).
+external-assets = []
+
+[dependencies]
+gltf = { version = "1.4.1", default-features = false, features = ["import", "names", "utils"] }
+newera-core.workspace = true
+thiserror.workspace = true
+tobj = { version = "4.0.5", default-features = false }
+
+[lints]
+workspace = true

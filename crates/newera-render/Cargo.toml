@@ -1,0 +1,31 @@
+[package]
+name = "newera-render"
+description = "3D scene meshes and a software renderer for 3D New Era AI"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+ab_glyph.workspace = true
+epaint_default_fonts.workspace = true
+geo = "0.33.1"
+bytemuck.workspace = true
+glam.workspace = true
+image.workspace = true
+newera-catalog.workspace = true
+newera-core.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+newera-draw.workspace = true
+newera-sh3d.workspace = true
+
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+newera-metal.workspace = true

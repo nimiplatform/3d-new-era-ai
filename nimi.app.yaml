@@ -12,19 +12,18 @@ access_mode: guest-preview
 locales:
   en:
     display_name: 3D New Era AI
-    summary: Local-first interactive 3D scene and parametric model studio with a live Three.js WebGL viewport, scene graph, PBR material and lighting inspector, GLB/GLTF/OBJ/JSON export, on-demand Nimi AI 3D Scene Architect, and cross-app scenes integration.
+    summary: Full Rust/WASM 2D/3D architectural floor-plan and home design CAD studio with true-scale furniture, Sweet Home 3D (.sh3d) and .newera project round-trip, joinery cut lists, ergonomics checks, bill of quantities, and an on-demand Nimi AI Floor-Plan Architect.
   zh:
-    display_name: 3D New Era AI 三维场景工作室
-    summary: 本地优先的交互式三维场景与参数化建模工作室，内置实时 Three.js WebGL 视口、场景图与 PBR 材质灯光检视器、GLB/GLTF/OBJ/JSON 导出、按需 Nimi AI 三维场景设计师以及跨应用三维场景查询接口。
+    display_name: 3D New Era AI 三维建筑与家居 CAD 工作室
+    summary: 基于上游 Rust/WASM 引擎的本地优先 2D/3D 建筑户型与室内设计 CAD 工作室，支持真实 .newera 与 Sweet Home 3D (.sh3d) 工程读写往返、真实比例家具库、木作下料单、人机工学校验、工程量清单及按需 Nimi AI 户型设计助手。
 app_access:
   - runtime.consume
-  - integration.provide
 ai_slots:
   - slot_id: scene_architect
     capability_contract: text.generate
-    label: AI 3D Scene Architect & Lighting Director
-    description: Generates structured parametric 3D scenes and dioramas from natural-language prompts and suggests cohesive PBR material palettes and 3-point studio lighting setups.
-    required: true
+    label: AI Floor-Plan Architect
+    description: Inspects the active .newera architectural floor plan and executes validated newera-agent CAD operations (rooms, walls, doors, windows, furniture layouts) on demand.
+    required: false
 remote_access:
   mode: direct
 storage_policy:
