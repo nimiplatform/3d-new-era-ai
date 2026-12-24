@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [3dneweraai/3d-new-era-ai](https://github.com/3dneweraai/3d-new-era-ai)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # 3D New Era AI (Nimi App)
 
 Local-first Interactive 3D Scene & Generative Parametric Model Studio adapted from [3dneweraai/3d-new-era-ai](https://github.com/3dneweraai/3d-new-era-ai) for the Nimi App ecosystem (`managed-web` + `web`).

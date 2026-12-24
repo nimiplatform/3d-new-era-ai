@@ -33,5 +33,5 @@ If Nimi is not connected or the `scene_architect` slot is unconfigured, invoking
 ## Help & Upstream Project
 
 - Upstream baseline: `3dneweraai/3d-new-era-ai` v3.13.1 (`3b9bf59`, dual-licensed `MIT OR Apache-2.0`)
-- Nimi adaptation repository & issues: https://github.com/nimiplatform/3d-new-era-ai/issues
+- [Nimi fork](https://github.com/nimiplatform/3d-new-era-ai) · [Report an issue](https://github.com/nimiplatform/nimi/issues)
 - Upstream repository: https://github.com/3dneweraai/3d-new-era-ai
